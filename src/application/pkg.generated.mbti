@@ -12,18 +12,20 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct AudioOutput {
-  volume : Int
+  volume : Int32
   muted : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn AudioOutput::equal(Self, Self) -> Bool
 pub fn AudioOutput::not_equal(Self, Self) -> Bool
 pub fn AudioOutput::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct FrameContext {
   now_us : Int64
   presentation_lead_us : Int64
-} derive(Eq, @debug.Debug)
+}
 pub fn FrameContext::equal(Self, Self) -> Bool
 pub fn FrameContext::not_equal(Self, Self) -> Bool
 pub fn FrameContext::to_repr(Self) -> @debug.Repr
@@ -35,6 +37,6 @@ pub(open) trait Application {
   fn update(Self, FrameContext) -> Unit
   fn button(Self, @input.Button, Bool) -> Unit
   fn button_event(Self, @input.Button, @input.ButtonEvent) -> Unit = _
-  fn render(Self, Int?) -> @graphics.FrameView
+  fn render(Self, Int32?) -> @graphics.FrameView
   fn audio_output(Self) -> AudioOutput?
 }

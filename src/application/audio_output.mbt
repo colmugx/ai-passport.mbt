@@ -3,10 +3,11 @@
 /// remembered setting (`0..=100`) and `muted` silences the output while the
 /// setting is preserved. The application owns every control semantic; Host
 /// adapters only mirror the state.
+#derive(Eq, Debug)
 pub(all) struct AudioOutput {
-  volume : Int
+  volume : Int32
   muted : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.

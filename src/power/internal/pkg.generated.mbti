@@ -4,9 +4,9 @@ package "colmugx/ai-passport/power/internal"
 // Values
 pub fn install(PowerRuntime) -> Unit
 
-pub fn request(Int) -> Int
+pub fn request(Int32) -> Int32
 
-pub fn wake_reason() -> Int
+pub fn wake_reason() -> Int32
 
 // Errors
 
@@ -14,7 +14,7 @@ pub fn wake_reason() -> Int
 pub struct PowerRuntime {
   // private fields
 }
-pub fn PowerRuntime::new(request~ : (Int) -> Int, wake_reason~ : () -> Int) -> Self
+pub fn PowerRuntime::new(request~ : (Int32) -> Int32, wake_reason~ : () -> Int32) -> Self
 
 // Type aliases
 

@@ -1,13 +1,13 @@
 ///|
 pub struct PowerRuntime {
-  priv request : (Int) -> Int
-  priv wake_reason : () -> Int
+  priv request : (Int32) -> Int32
+  priv wake_reason : () -> Int32
 }
 
 ///|
 pub fn PowerRuntime::new(
-  request~ : (Int) -> Int,
-  wake_reason~ : () -> Int,
+  request~ : (Int32) -> Int32,
+  wake_reason~ : () -> Int32,
 ) -> PowerRuntime {
   { request, wake_reason, }
 }
@@ -37,11 +37,11 @@ fn require_power() -> PowerRuntime {
 }
 
 ///|
-pub fn request(wake_after_ms : Int) -> Int {
+pub fn request(wake_after_ms : Int32) -> Int32 {
   (require_power().request)(wake_after_ms)
 }
 
 ///|
-pub fn wake_reason() -> Int {
+pub fn wake_reason() -> Int32 {
   (require_power().wake_reason)()
 }

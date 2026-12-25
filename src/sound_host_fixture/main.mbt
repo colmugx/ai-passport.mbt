@@ -5,7 +5,7 @@ enum FixtureSound {
 }
 
 ///|
-impl @audio.Sound for FixtureSound with fn resource_id(self : FixtureSound) -> UInt {
+impl @audio.Sound for FixtureSound with fn resource_id(self : FixtureSound) -> UInt32 {
   match self {
     Ambient => 0U
     Hit => 1U
@@ -70,22 +70,22 @@ pub fn passport_frame(now_us : Int64) -> Unit {
 }
 
 ///|
-pub fn passport_input(button : Int, pressed : Int) -> Unit {
+pub fn passport_input(button : Int32, pressed : Int32) -> Unit {
   state.input(button, pressed)
 }
 
 ///|
-pub fn passport_fb_ptr() -> Int {
+pub fn passport_fb_ptr() -> Int32 {
   @hostabi.FRAMEBUFFER_PTR
 }
 
 ///|
-pub fn passport_fb_len() -> Int {
+pub fn passport_fb_len() -> Int32 {
   @hostabi.FRAMEBUFFER_LEN
 }
 
 ///|
-pub fn passport_frame_dirty() -> Int {
+pub fn passport_frame_dirty() -> Int32 {
   state.frame_dirty()
 }
 
