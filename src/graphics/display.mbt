@@ -1,12 +1,13 @@
 ///|
 /// Host panel information. Drawing remains color semantic; a monochrome
 /// Host converts colors at presentation, never in application code.
+#derive(Eq, Debug)
 pub(all) struct DisplayInfo {
-  width : Int
-  height : Int
+  width : Int32
+  height : Int32
   monochrome : Bool
   has_backlight : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend DisplayInfo with Eq::{not_equal, equal}
@@ -33,7 +34,7 @@ pub fn display_info() -> DisplayInfo {
 ///|
 /// Returns the current light level, or `None` for an unlit panel such as a
 /// reflective LCD or e-ink screen.
-pub fn backlight_level() -> Int? {
+pub fn backlight_level() -> Int32? {
   let level = @display_runtime.backlight_level()
   if level == -1 {
     None
@@ -47,7 +48,7 @@ pub fn backlight_level() -> Int? {
 ///|
 /// Sets light level 0..100. Returns `false` when the panel has no light;
 /// applications can branch on `display_info().has_backlight` first.
-pub fn set_backlight(level : Int) -> Bool {
+pub fn set_backlight(level : Int32) -> Bool {
   if level < 0 || level > 100 {
     abort("backlight level must be 0..100")
   }

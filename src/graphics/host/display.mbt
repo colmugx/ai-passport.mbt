@@ -1,11 +1,11 @@
 ///|
 /// Installs one Host's panel facts and optional illumination control.
 pub fn install_display(
-  width~ : Int,
-  height~ : Int,
+  width~ : Int32,
+  height~ : Int32,
   monochrome~ : Bool,
-  backlight_level~ : () -> Int,
-  set_backlight~ : (Int) -> Unit,
+  backlight_level~ : () -> Int32,
+  set_backlight~ : (Int32) -> Unit,
 ) -> Unit {
   @display_runtime.install(
     @display_runtime.DisplayRuntime::new(

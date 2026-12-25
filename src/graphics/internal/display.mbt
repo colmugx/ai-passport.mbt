@@ -1,19 +1,19 @@
 ///|
 pub struct DisplayRuntime {
-  priv width : Int
-  priv height : Int
+  priv width : Int32
+  priv height : Int32
   priv monochrome : Bool
-  priv backlight_level : () -> Int
-  priv set_backlight : (Int) -> Unit
+  priv backlight_level : () -> Int32
+  priv set_backlight : (Int32) -> Unit
 }
 
 ///|
 pub fn DisplayRuntime::new(
-  width~ : Int,
-  height~ : Int,
+  width~ : Int32,
+  height~ : Int32,
   monochrome~ : Bool,
-  backlight_level~ : () -> Int,
-  set_backlight~ : (Int) -> Unit,
+  backlight_level~ : () -> Int32,
+  set_backlight~ : (Int32) -> Unit,
 ) -> DisplayRuntime {
   if width <= 0 || height <= 0 {
     abort("display Host dimensions must be positive")
@@ -46,12 +46,12 @@ fn require_display() -> DisplayRuntime {
 }
 
 ///|
-pub fn width() -> Int {
+pub fn width() -> Int32 {
   require_display().width
 }
 
 ///|
-pub fn height() -> Int {
+pub fn height() -> Int32 {
   require_display().height
 }
 
@@ -61,11 +61,11 @@ pub fn monochrome() -> Bool {
 }
 
 ///|
-pub fn backlight_level() -> Int {
+pub fn backlight_level() -> Int32 {
   (require_display().backlight_level)()
 }
 
 ///|
-pub fn set_backlight(level : Int) -> Unit {
+pub fn set_backlight(level : Int32) -> Unit {
   (require_display().set_backlight)(level)
 }

@@ -2,7 +2,7 @@
 package "colmugx/ai-passport/graphics/host"
 
 // Values
-pub fn install_display(width~ : Int, height~ : Int, monochrome~ : Bool, backlight_level~ : () -> Int, set_backlight~ : (Int) -> Unit) -> Unit
+pub fn install_display(width~ : Int32, height~ : Int32, monochrome~ : Bool, backlight_level~ : () -> Int32, set_backlight~ : (Int32) -> Unit) -> Unit
 
 // Errors
 

@@ -9,8 +9,8 @@
 /// All drawing primitives are clip-safe: coordinates outside the canvas are
 /// silently ignored instead of panicking.
 pub struct Canvas {
-  priv width : Int
-  priv height : Int
+  priv width : Int32
+  priv height : Int32
   priv pixels : FixedArray[UInt16]
 }
 
@@ -27,7 +27,7 @@ pub struct Canvas {
 ///   debug_inspect((canvas.width(), canvas.height()), content="(8, 8)")
 /// }
 /// ```
-pub fn Canvas::new(width~ : Int, height~ : Int) -> Canvas {
+pub fn Canvas::new(width~ : Int32, height~ : Int32) -> Canvas {
   if width <= 0 || height <= 0 {
     abort(
       "Canvas::new: dimensions must be positive, got width=\{width} height=\{height}",
@@ -68,7 +68,7 @@ pub fn Canvas::for_display() -> Canvas {
 ///   inspect(canvas.width(), content="3")
 /// }
 /// ```
-pub fn Canvas::width(self : Canvas) -> Int {
+pub fn Canvas::width(self : Canvas) -> Int32 {
   self.width
 }
 
@@ -82,6 +82,6 @@ pub fn Canvas::width(self : Canvas) -> Int {
 ///   inspect(canvas.height(), content="5")
 /// }
 /// ```
-pub fn Canvas::height(self : Canvas) -> Int {
+pub fn Canvas::height(self : Canvas) -> Int32 {
   self.height
 }

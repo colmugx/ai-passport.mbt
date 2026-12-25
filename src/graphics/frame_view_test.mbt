@@ -24,7 +24,7 @@ test "copied rows match Color::to_rgb565 for a drawn scene" {
   canvas.clear(color=red)
   canvas.pixel(x=2, y=1, color=white)
   let frame = canvas.frame_view()
-  let row : FixedArray[Int] = FixedArray::make(frame.width(), 0)
+  let row : FixedArray[Int32] = FixedArray::make(frame.width(), 0)
 
   // Row 0 is entirely red; the RGB565 values equal Color::to_rgb565().
   inspect(frame.copy_rgb565_row(y=0, out=row), content="4")
@@ -48,7 +48,7 @@ test "copied rows match Color::to_rgb565 for a drawn scene" {
 test "copy_rgb565_row rejects out-of-range rows with zero copies" {
   let canvas = @graphics.Canvas::new(width=2, height=2)
   let frame = canvas.frame_view()
-  let row : FixedArray[Int] = FixedArray::make(2, 99)
+  let row : FixedArray[Int32] = FixedArray::make(2, 99)
   inspect(frame.copy_rgb565_row(y=-1, out=row), content="0")
   inspect(frame.copy_rgb565_row(y=2, out=row), content="0")
   // No cell was written on a rejected row.
@@ -62,7 +62,7 @@ test "undersized output copies the fitting prefix" {
   let green = @core.Color::rgb(r=0, g=255, b=0)
   canvas.clear(color=green)
   let frame = canvas.frame_view()
-  let row : FixedArray[Int] = FixedArray::make(2, 99)
+  let row : FixedArray[Int32] = FixedArray::make(2, 99)
   inspect(frame.copy_rgb565_row(y=0, out=row), content="2")
   assert_eq(row[0], green.to_rgb565())
   assert_eq(row[1], green.to_rgb565())
@@ -74,7 +74,7 @@ test "oversized output leaves surplus cells untouched" {
   let blue = @core.Color::rgb(r=0, g=0, b=255)
   canvas.clear(color=blue)
   let frame = canvas.frame_view()
-  let row : FixedArray[Int] = FixedArray::make(5, 99)
+  let row : FixedArray[Int32] = FixedArray::make(5, 99)
   inspect(frame.copy_rgb565_row(y=0, out=row), content="2")
   assert_eq(row[0], blue.to_rgb565())
   assert_eq(row[1], blue.to_rgb565())
@@ -88,7 +88,7 @@ test "oversized output leaves surplus cells untouched" {
 test "zero-length output copies nothing" {
   let canvas = @graphics.Canvas::new(width=2, height=1)
   let frame = canvas.frame_view()
-  let row : FixedArray[Int] = FixedArray::make(0, 0)
+  let row : FixedArray[Int32] = FixedArray::make(0, 0)
   inspect(frame.copy_rgb565_row(y=0, out=row), content="0")
 }
 
@@ -99,13 +99,13 @@ test "view shares canvas storage and reflects later mutation" {
   // pixels, so backends must consume synchronously or copy.
   let canvas = @graphics.Canvas::new(width=2, height=1)
   let frame = canvas.frame_view()
-  let before : FixedArray[Int] = FixedArray::make(2, 0)
+  let before : FixedArray[Int32] = FixedArray::make(2, 0)
   inspect(frame.copy_rgb565_row(y=0, out=before), content="2")
   inspect(before[0], content="0") // fresh canvas is black
 
   let yellow = @core.Color::rgb(r=255, g=255, b=0)
   canvas.pixel(x=0, y=0, color=yellow)
-  let after : FixedArray[Int] = FixedArray::make(2, 0)
+  let after : FixedArray[Int32] = FixedArray::make(2, 0)
   inspect(frame.copy_rgb565_row(y=0, out=after), content="2")
   assert_eq(after[0], yellow.to_rgb565())
 }
@@ -150,8 +150,8 @@ test "two runs of the same scene produce identical frames" {
 
   let a = draw_scene().frame_view()
   let b = draw_scene().frame_view()
-  let row_a : FixedArray[Int] = FixedArray::make(a.width(), 0)
-  let row_b : FixedArray[Int] = FixedArray::make(b.width(), 0)
+  let row_a : FixedArray[Int32] = FixedArray::make(a.width(), 0)
+  let row_b : FixedArray[Int32] = FixedArray::make(b.width(), 0)
   let mut identical = true
   for y in 0..<a.height() {
     inspect(a.copy_rgb565_row(y~, out=row_a), content="240")
