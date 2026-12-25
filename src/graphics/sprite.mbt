@@ -11,9 +11,9 @@
 /// bytes per sprite pixel; sprite frames are small, so the wider array is
 /// the cheaper trade.
 pub(all) struct SpriteSheet {
-  priv frame_width : Int
-  priv frame_height : Int
-  priv pixels : FixedArray[Int]
+  priv frame_width : Int32
+  priv frame_height : Int32
+  priv pixels : FixedArray[Int32]
 }
 
 ///|
@@ -45,8 +45,8 @@ pub(all) struct SpriteSheet {
 /// }
 /// ```
 pub fn SpriteSheet::from_colors(
-  frame_width~ : Int,
-  frame_height~ : Int,
+  frame_width~ : Int32,
+  frame_height~ : Int32,
   pixels~ : Array[@core.Color?],
 ) -> SpriteSheet {
   if frame_width <= 0 || frame_height <= 0 {
@@ -62,7 +62,7 @@ pub fn SpriteSheet::from_colors(
       "SpriteSheet::from_colors: pixels length must be a nonzero multiple of frame_width * frame_height, got length=\{pixels.length()} frame_width=\{frame_width} frame_height=\{frame_height}",
     )
   }
-  let storage : FixedArray[Int] = FixedArray::make(pixels.length(), -1)
+  let storage : FixedArray[Int32] = FixedArray::make(pixels.length(), -1)
   for i in 0..<pixels.length() {
     if pixels[i] is Some(color) {
       storage[i] = color.to_rgb565()
@@ -85,7 +85,7 @@ pub fn SpriteSheet::from_colors(
 ///   inspect(sheet.frame_width(), content="3")
 /// }
 /// ```
-pub fn SpriteSheet::frame_width(self : SpriteSheet) -> Int {
+pub fn SpriteSheet::frame_width(self : SpriteSheet) -> Int32 {
   self.frame_width
 }
 
@@ -103,7 +103,7 @@ pub fn SpriteSheet::frame_width(self : SpriteSheet) -> Int {
 ///   inspect(sheet.frame_height(), content="2")
 /// }
 /// ```
-pub fn SpriteSheet::frame_height(self : SpriteSheet) -> Int {
+pub fn SpriteSheet::frame_height(self : SpriteSheet) -> Int32 {
   self.frame_height
 }
 
@@ -121,7 +121,7 @@ pub fn SpriteSheet::frame_height(self : SpriteSheet) -> Int {
 ///   inspect(sheet.frame_count(), content="4")
 /// }
 /// ```
-pub fn SpriteSheet::frame_count(self : SpriteSheet) -> Int {
+pub fn SpriteSheet::frame_count(self : SpriteSheet) -> Int32 {
   self.pixels.length() / (self.frame_width * self.frame_height)
 }
 
@@ -151,9 +151,9 @@ pub fn SpriteSheet::frame_count(self : SpriteSheet) -> Int {
 pub fn Canvas::sprite(
   self : Canvas,
   sheet~ : SpriteSheet,
-  frame~ : Int,
-  x~ : Int,
-  y~ : Int,
+  frame~ : Int32,
+  x~ : Int32,
+  y~ : Int32,
 ) -> Unit {
   let frame_width = sheet.frame_width
   let frame_height = sheet.frame_height
@@ -185,24 +185,24 @@ pub fn Canvas::sprite(
 /// Flash-friendly indexed scenery layer with a pre-baked RGB565 palette and
 /// immutable `Bytes` pixel indices (stored in `.rodata` Flash on ESP32, 0 RAM).
 pub struct IndexedLayer {
-  priv width : Int
-  priv height : Int
-  priv scale : Int
+  priv width : Int32
+  priv height : Int32
+  priv scale : Int32
   priv palette : FixedArray[UInt16]
   priv indices : Bytes
-  priv transparent_index : Int
+  priv transparent_index : Int32
 }
 
 ///|
 /// Constructs an `IndexedLayer`, pre-baking its palette to RGB565 once so
 /// per-frame blitting performs zero color conversion.
 pub fn IndexedLayer::new(
-  width~ : Int,
-  height~ : Int,
-  scale? : Int = 1,
+  width~ : Int32,
+  height~ : Int32,
+  scale~ : Int32 = 1,
   palette~ : Array[@core.Color],
   indices~ : Bytes,
-  transparent_index? : Int = -1,
+  transparent_index~ : Int32 = -1,
 ) -> IndexedLayer {
   if width <= 0 || height <= 0 || scale <= 0 {
     abort("IndexedLayer::new: dimensions and scale must be positive")
@@ -214,11 +214,11 @@ pub fn IndexedLayer::new(
   for i in 0..<palette.length() {
     baked[i] = palette[i].to_rgb565().to_uint16()
   }
-  { width, height, scale, palette: baked, indices, transparent_index }
+  { width, height, scale, palette: baked, indices, transparent_index, }
 }
 
 ///|
-fn ping_pong_col(world_x : Int, width : Int) -> Int {
+fn ping_pong_col(world_x : Int32, width : Int32) -> Int32 {
   let period = width * 2
   let phase = (world_x % period + period) % period
   if phase < width {
@@ -236,7 +236,7 @@ fn ping_pong_col(world_x : Int, width : Int) -> Int {
 pub fn Canvas::blit_indexed_layer(
   self : Canvas,
   layer~ : IndexedLayer,
-  scroll_x~ : Int,
+  scroll_x~ : Int32,
 ) -> Unit {
   let scale = layer.scale
   let cols = self.width / scale
@@ -244,7 +244,7 @@ pub fn Canvas::blit_indexed_layer(
   if cols <= 0 || rows <= 0 {
     return
   }
-  let col_map : FixedArray[Int] = FixedArray::make(cols, 0)
+  let col_map : FixedArray[Int32] = FixedArray::make(cols, 0)
   for x in 0..<cols {
     col_map[x] = ping_pong_col(x + scroll_x, layer.width)
   }

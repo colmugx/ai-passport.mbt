@@ -7,7 +7,12 @@
 ///|
 /// Test helper: reads the raw internal storage value for pixel (`fx`, `fy`)
 /// of frame `frame`.
-fn sprite_px(sheet : SpriteSheet, frame : Int, fx : Int, fy : Int) -> Int {
+fn sprite_px(
+  sheet : SpriteSheet,
+  frame : Int32,
+  fx : Int32,
+  fy : Int32,
+) -> Int32 {
   let base = frame * sheet.frame_width * sheet.frame_height
   sheet.pixels[base + fy * sheet.frame_width + fx]
 }
@@ -17,7 +22,7 @@ fn sprite_px(sheet : SpriteSheet, frame : Int, fx : Int, fy : Int) -> Int {
 /// value. Canvas cells are opaque 16-bit RGB565, so the sheet's -1
 /// transparency sentinel is unrepresentable there — this pins that drawing
 /// leaks nothing but valid RGB565 into the canvas.
-fn sprite_sentinel_count(canvas : Canvas) -> Int {
+fn sprite_sentinel_count(canvas : Canvas) -> Int32 {
   let mut hits = 0
   for i in 0..<canvas.pixels.length() {
     let value = canvas.pixels[i].to_int()
