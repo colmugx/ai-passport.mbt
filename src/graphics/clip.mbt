@@ -2,7 +2,7 @@
 /// Unified overflow-safe 1D span clipping onto `[0, limit)`.
 /// Uses `Int64` endpoint arithmetic so extreme coordinates near `Int::max_value`
 /// or `Int::min_value` never wrap around.
-fn clip_span(pos : Int, len : Int, limit : Int) -> (Int, Int) {
+fn clip_span(pos : Int32, len : Int32, limit : Int32) -> (Int32, Int32) {
   if len <= 0 || limit <= 0 {
     return (0, 0)
   }

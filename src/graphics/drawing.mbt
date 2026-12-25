@@ -33,8 +33,8 @@ pub fn Canvas::clear(self : Canvas, color~ : @core.Color) -> Unit {
 /// ```
 pub fn Canvas::pixel(
   self : Canvas,
-  x~ : Int,
-  y~ : Int,
+  x~ : Int32,
+  y~ : Int32,
   color~ : @core.Color,
 ) -> Unit {
   if x >= 0 && x < self.width && y >= 0 && y < self.height {
@@ -67,10 +67,10 @@ pub fn Canvas::pixel(
 /// ```
 pub fn Canvas::fill_rect(
   self : Canvas,
-  x~ : Int,
-  y~ : Int,
-  w~ : Int,
-  h~ : Int,
+  x~ : Int32,
+  y~ : Int32,
+  w~ : Int32,
+  h~ : Int32,
   color~ : @core.Color,
 ) -> Unit {
   if w <= 0 || h <= 0 {

@@ -2,17 +2,17 @@
 package "colmugx/ai-passport/graphics/internal"
 
 // Values
-pub fn backlight_level() -> Int
+pub fn backlight_level() -> Int32
 
-pub fn height() -> Int
+pub fn height() -> Int32
 
 pub fn install(DisplayRuntime) -> Unit
 
 pub fn monochrome() -> Bool
 
-pub fn set_backlight(Int) -> Unit
+pub fn set_backlight(Int32) -> Unit
 
-pub fn width() -> Int
+pub fn width() -> Int32
 
 // Errors
 
@@ -20,7 +20,7 @@ pub fn width() -> Int
 pub struct DisplayRuntime {
   // private fields
 }
-pub fn DisplayRuntime::new(width~ : Int, height~ : Int, monochrome~ : Bool, backlight_level~ : () -> Int, set_backlight~ : (Int) -> Unit) -> Self
+pub fn DisplayRuntime::new(width~ : Int32, height~ : Int32, monochrome~ : Bool, backlight_level~ : () -> Int32, set_backlight~ : (Int32) -> Unit) -> Self
 
 // Type aliases
 

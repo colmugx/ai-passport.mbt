@@ -17,8 +17,8 @@
 /// push them straight to the panel — and never retain the view. No
 /// full-frame snapshot is taken per present.
 pub struct FrameView {
-  priv width : Int
-  priv height : Int
+  priv width : Int32
+  priv height : Int32
   priv pixels : FixedArray[UInt16]
 }
 
@@ -32,7 +32,7 @@ pub struct FrameView {
 ///   inspect(canvas.frame_view().width(), content="8")
 /// }
 /// ```
-pub fn FrameView::width(self : FrameView) -> Int {
+pub fn FrameView::width(self : FrameView) -> Int32 {
   self.width
 }
 
@@ -46,7 +46,7 @@ pub fn FrameView::width(self : FrameView) -> Int {
 ///   inspect(canvas.frame_view().height(), content="8")
 /// }
 /// ```
-pub fn FrameView::height(self : FrameView) -> Int {
+pub fn FrameView::height(self : FrameView) -> Int32 {
   self.height
 }
 
@@ -65,16 +65,16 @@ pub fn FrameView::height(self : FrameView) -> Int {
 /// test {
 ///   let canvas = @graphics.Canvas::new(width=3, height=2)
 ///   canvas.fill_rect(x=0, y=0, w=3, h=2, color=@core.Color::rgb(r=255, g=0, b=0))
-///   let row : FixedArray[Int] = FixedArray::make(3, 0)
+///   let row : FixedArray[Int32] = FixedArray::make(3, 0)
 ///   let copied = canvas.frame_view().copy_rgb565_row(y=0, out=row)
 ///   inspect(copied, content="3")
 /// }
 /// ```
 pub fn FrameView::copy_rgb565_row(
   self : FrameView,
-  y~ : Int,
-  out~ : FixedArray[Int],
-) -> Int {
+  y~ : Int32,
+  out~ : FixedArray[Int32],
+) -> Int32 {
   if y < 0 || y >= self.height {
     return 0
   }
@@ -111,7 +111,7 @@ pub fn Canvas::frame_view(self : Canvas) -> FrameView {
 /// Hosts without returning mutable storage to callers.
 pub fn FrameView::present_borrowed(
   self : FrameView,
-  sink : (FixedArray[UInt16], Int, Int) -> Unit,
+  sink : (FixedArray[UInt16], Int32, Int32) -> Unit,
 ) -> Unit {
   sink(self.pixels, self.width, self.height)
 }

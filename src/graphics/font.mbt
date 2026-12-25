@@ -7,7 +7,7 @@
 ///   inspect(@graphics.CHAR_ADVANCE, content="5")
 /// }
 /// ```
-pub const CHAR_ADVANCE : Int = 5
+pub const CHAR_ADVANCE : Int32 = 5
 
 ///|
 /// Vertical distance between text lines: glyph height 5 + 1 spacing.
@@ -18,15 +18,15 @@ pub const CHAR_ADVANCE : Int = 5
 ///   inspect(@graphics.LINE_HEIGHT, content="6")
 /// }
 /// ```
-pub const LINE_HEIGHT : Int = 6
+pub const LINE_HEIGHT : Int32 = 6
 
 ///|
 /// Glyph cell width in pixels (private font geometry).
-const GLYPH_WIDTH : Int = 4
+const GLYPH_WIDTH : Int32 = 4
 
 ///|
 /// Glyph cell height in pixels (private font geometry).
-const GLYPH_HEIGHT : Int = 5
+const GLYPH_HEIGHT : Int32 = 5
 
 ///|
 /// Built-in 4x5 bitmap font, one `Int` per glyph. Each value packs the five
@@ -34,7 +34,7 @@ const GLYPH_HEIGHT : Int = 5
 /// significant bit leftmost, so a glyph reads naturally as five hex digits
 /// (bit 19 is its top-left pixel). Index layout: 0..25 = A-Z, 26..35 = 0-9,
 /// then the symbols `-` `:` `%` `.` `!`.
-let glyph_table : FixedArray[Int] = FixedArray::from_array([
+let glyph_table : FixedArray[Int32] = FixedArray::from_array([
   0x69F99, // A  .##. #..# #### #..# #..#
    0xE9E9E, // B  ###. #..# ###. #..# ###.
    0x78887, // C  .### #... #... #... .###
@@ -82,11 +82,11 @@ let glyph_table : FixedArray[Int] = FixedArray::from_array([
 /// Maps a character to its 20-bit glyph pattern; 0 means "advance only".
 /// Lowercase letters fold onto their uppercase glyphs; space and any
 /// character outside the glyph set return 0 and draw nothing.
-fn glyph_of(ch : Char) -> Int {
+fn glyph_of(ch : Char) -> Int32 {
   match ch {
-    'A'..='Z' => glyph_table[ch.to_int() - 0x41]
-    'a'..='z' => glyph_table[ch.to_int() - 0x61]
-    '0'..='9' => glyph_table[26 + ch.to_int() - 0x30]
+    'A'..<='Z' => glyph_table[ch.to_int() - 0x41]
+    'a'..<='z' => glyph_table[ch.to_int() - 0x61]
+    '0'..<='9' => glyph_table[26 + ch.to_int() - 0x30]
     '-' => glyph_table[36]
     ':' => glyph_table[37]
     '%' => glyph_table[38]
@@ -99,7 +99,7 @@ fn glyph_of(ch : Char) -> Int {
 ///|
 /// Width of one line of `count` characters:
 /// `(count - 1) * CHAR_ADVANCE + GLYPH_WIDTH`, or 0 for an empty line.
-fn line_width(count : Int) -> Int {
+fn line_width(count : Int32) -> Int32 {
   if count <= 0 {
     0
   } else {
@@ -120,7 +120,7 @@ fn line_width(count : Int) -> Int {
 ///   inspect(@graphics.text_width(text=""), content="0")
 /// }
 /// ```
-pub fn text_width(text~ : String) -> Int {
+pub fn text_width(text~ : String) -> Int32 {
   let mut widest = 0
   let mut count = 0
   for ch in text {
@@ -152,7 +152,7 @@ pub fn text_width(text~ : String) -> Int {
 ///   inspect(@graphics.text_height(text="A\nB"), content="12")
 /// }
 /// ```
-pub fn text_height(text~ : String) -> Int {
+pub fn text_height(text~ : String) -> Int32 {
   let mut lines = 1
   for ch in text {
     if ch == '\n' {
@@ -180,8 +180,8 @@ pub fn text_height(text~ : String) -> Int {
 pub fn Canvas::text(
   self : Canvas,
   text~ : String,
-  x~ : Int,
-  y~ : Int,
+  x~ : Int32,
+  y~ : Int32,
   color~ : @core.Color,
 ) -> Unit {
   let value = color.to_rgb565().to_uint16()
