@@ -534,6 +534,15 @@ async fn device_build_command(sub : @argparse.Matches) -> Unit {
   }
   write_sound_bank("\{workspace}/\{@cli.SOUND_BANK_FILE}", sound_compilation)
   let generated_dir = "\{workspace}/main/generated"
+  ensure_dir(generated_dir)
+  write_generated_file(
+    "\{generated_dir}/passport_config.h",
+    @cli.render_device_config_header(project.contract),
+  )
+  write_generated_file(
+    "\{generated_dir}/host_sources.cmake",
+    @cli.render_device_host_sources_cmake(project.contract),
+  )
   connect_bsp(project, sdk_host, workspace)
   let capture_dir = "\{generated_dir}/moonbit"
   let toolchain_dir = "\{workspace}/\{CAPTURE_TOOLCHAIN_DIR}"
