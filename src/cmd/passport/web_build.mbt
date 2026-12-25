@@ -93,10 +93,10 @@ async fn locate_wasm_artifact(project : @cli.Project, entry : String) -> String 
 ///|
 /// Copies one file, creating the destination's parent directories.
 async fn copy_file(from : String, to : String) -> Unit {
-  let data = @fs.read_file(from) catch {
+  let data = @fs.read_binary(from) catch {
     _ => @cli.fail_cli("cannot read \{from}")
   }
-  @fs.write_file(to, data) catch {
+  @fs.write_binary(to, data) catch {
     _ => @cli.fail_cli("cannot write \{to}")
   }
 }

@@ -57,7 +57,7 @@ async fn clear_generated_package(
 
 ///|
 async fn write_generated_file(path : String, text : String) -> Unit {
-  @fs.write_file(path, @utf8.encode(text)) catch {
+  @fs.write_text(path, text) catch {
     _ => @cli.fail_cli("cannot write generated file \{path}")
   }
 }

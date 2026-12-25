@@ -118,14 +118,11 @@ async fn main {
     }
   } catch {
     @cli.Fail(message) => {
-      @io.Writer::write(@stdio.stderr, @utf8.encode("passport: \{message}\n"))
+      @stdio.stderr.write(@utf8.encode("passport: \{message}\n"))
       raise @cli.Fail(message)
     }
     err => {
-      @io.Writer::write(
-        @stdio.stderr,
-        @utf8.encode("passport: unexpected error: \{err}\n"),
-      )
+      @stdio.stderr.write(@utf8.encode("passport: unexpected error: \{err}\n"))
       raise err
     }
   }
