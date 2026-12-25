@@ -3,7 +3,7 @@
 /// clipping so extreme offscreen coordinates never overflow or hang, while
 /// keeping exact endpoint-order symmetry: (x0,y0)->(x1,y1) and
 /// (x1,y1)->(x0,y0) produce identical pixels.
-fn outcode(x : Int64, y : Int64, max_x : Int64, max_y : Int64) -> Int {
+fn outcode(x : Int64, y : Int64, max_x : Int64, max_y : Int64) -> Int32 {
   let mut c = 0
   if x < 0L {
     c = c | 1
@@ -21,10 +21,10 @@ fn outcode(x : Int64, y : Int64, max_x : Int64, max_y : Int64) -> Int {
 ///|
 pub fn Canvas::line(
   self : Canvas,
-  x0~ : Int,
-  y0~ : Int,
-  x1~ : Int,
-  y1~ : Int,
+  x0~ : Int32,
+  y0~ : Int32,
+  x1~ : Int32,
+  y1~ : Int32,
   color~ : @core.Color,
 ) -> Unit {
   let width = self.width
@@ -42,8 +42,20 @@ pub fn Canvas::line(
   // Fast path: axis-aligned horizontal or vertical segments (O(clipped len)).
   if ay0 == by0 {
     if ay0 >= 0L && ay0 <= max_y {
-      let xs = if ax0 < 0L { 0 } else if ax0 > max_x { width } else { ax0.to_int() }
-      let xe = if bx0 < 0L { -1 } else if bx0 > max_x { width - 1 } else { bx0.to_int() }
+      let xs = if ax0 < 0L {
+        0
+      } else if ax0 > max_x {
+        width
+      } else {
+        ax0.to_int()
+      }
+      let xe = if bx0 < 0L {
+        -1
+      } else if bx0 > max_x {
+        width - 1
+      } else {
+        bx0.to_int()
+      }
       if xs <= xe {
         let row = ay0.to_int() * width
         for px in xs..<=xe {
@@ -57,8 +69,20 @@ pub fn Canvas::line(
     if ax0 >= 0L && ax0 <= max_x {
       let ymin = if ay0 < by0 { ay0 } else { by0 }
       let ymax = if ay0 > by0 { ay0 } else { by0 }
-      let ys = if ymin < 0L { 0 } else if ymin > max_y { height } else { ymin.to_int() }
-      let ye = if ymax < 0L { -1 } else if ymax > max_y { height - 1 } else { ymax.to_int() }
+      let ys = if ymin < 0L {
+        0
+      } else if ymin > max_y {
+        height
+      } else {
+        ymin.to_int()
+      }
+      let ye = if ymax < 0L {
+        -1
+      } else if ymax > max_y {
+        height - 1
+      } else {
+        ymax.to_int()
+      }
       if ys <= ye {
         let col = ax0.to_int()
         for py in ys..<=ye {

@@ -14,10 +14,10 @@
 /// ```
 pub fn Canvas::rect(
   self : Canvas,
-  x~ : Int,
-  y~ : Int,
-  w~ : Int,
-  h~ : Int,
+  x~ : Int32,
+  y~ : Int32,
+  w~ : Int32,
+  h~ : Int32,
   color~ : @core.Color,
 ) -> Unit {
   if w <= 0 || h <= 0 {
