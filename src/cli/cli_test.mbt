@@ -288,8 +288,8 @@ test "entry executable detection ignores comments and unrelated strings" {
 ///|
 test "sdk_dependency_version finds the pinned version" {
   debug_inspect(
-    @cli.sdk_dependency_version("import {\n  \"colmugx/ai-passport@0.0.3\",\n}"),
-    content="Some(\"0.0.3\")",
+    @cli.sdk_dependency_version("import {\n  \"colmugx/ai-passport@0.3.1\",\n}"),
+    content="Some(\"0.3.1\")",
   )
   inspect(
     @cli.sdk_dependency_version("import {\n  \"other/mod@1.0\",\n}") is Some(_),
