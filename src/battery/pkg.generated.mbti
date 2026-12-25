@@ -9,16 +9,16 @@ package "colmugx/ai-passport/battery"
 pub struct Battery {
   // private fields
 }
-pub fn Battery::fixture(percent~ : Int) -> Self
-pub fn Battery::millivolts(Self) -> Int?
+pub fn Battery::fixture(percent~ : Int32) -> Self
+pub fn Battery::millivolts(Self) -> Int32?
 pub fn Battery::new(source~ : &BatterySource) -> Self
-pub fn Battery::percent(Self) -> Int?
+pub fn Battery::percent(Self) -> Int32?
 pub fn Battery::refresh(Self) -> Unit
 
 // Type aliases
 
 // Traits
 pub(open) trait BatterySource {
-  fn percent(Self) -> Int?
-  fn millivolts(Self) -> Int?
+  fn percent(Self) -> Int32?
+  fn millivolts(Self) -> Int32?
 }

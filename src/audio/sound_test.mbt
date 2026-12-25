@@ -4,7 +4,7 @@ enum TestSound {
 }
 
 ///|
-impl Sound for TestSound with fn resource_id(self : TestSound) -> UInt {
+impl Sound for TestSound with fn resource_id(self : TestSound) -> UInt32 {
   match self {
     Hit => 7U
   }

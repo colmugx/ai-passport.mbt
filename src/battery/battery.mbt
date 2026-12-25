@@ -16,8 +16,8 @@
 /// ```
 pub struct Battery {
   priv source : &BatterySource
-  priv mut percent : Int?
-  priv mut millivolts : Int?
+  priv mut percent : Int32?
+  priv mut millivolts : Int32?
 }
 
 ///|
@@ -37,12 +37,12 @@ pub struct Battery {
 ///   _unit : Unit
 /// }
 ///
-/// impl BatterySource for ConstantSource with fn percent(self) -> Int? {
+/// impl BatterySource for ConstantSource with fn percent(self) -> Int32? {
 ///   let _ = self
 ///   Some(70)
 /// }
 ///
-/// impl BatterySource for ConstantSource with fn millivolts(self) -> Int? {
+/// impl BatterySource for ConstantSource with fn millivolts(self) -> Int32? {
 ///   let _ = self
 ///   None
 /// }
@@ -74,7 +74,7 @@ pub fn Battery::new(source~ : &BatterySource) -> Battery {
 ///   debug_inspect(battery.millivolts(), content="None")
 /// }
 /// ```
-pub fn Battery::fixture(percent~ : Int) -> Battery {
+pub fn Battery::fixture(percent~ : Int32) -> Battery {
   let source : &BatterySource = FixtureSource::{
     percent_value: percent.clamp(min=0, max=100),
   }
@@ -113,7 +113,7 @@ pub fn Battery::refresh(self : Battery) -> Unit {
 ///   debug_inspect(battery.percent(), content="Some(40)")
 /// }
 /// ```
-pub fn Battery::percent(self : Battery) -> Int? {
+pub fn Battery::percent(self : Battery) -> Int32? {
   self.percent
 }
 
@@ -130,6 +130,6 @@ pub fn Battery::percent(self : Battery) -> Int? {
 ///   debug_inspect(battery.millivolts(), content="None")
 /// }
 /// ```
-pub fn Battery::millivolts(self : Battery) -> Int? {
+pub fn Battery::millivolts(self : Battery) -> Int32? {
   self.millivolts
 }

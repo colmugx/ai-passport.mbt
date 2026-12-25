@@ -1,9 +1,10 @@
 ///|
 /// The microphone channel always yields signed PCM16 mono samples at 16 kHz.
 /// A Host may be unable to supply capture, or may need asynchronous permission.
-pub const CAPTURE_SAMPLE_RATE_HZ : Int = 16_000
+pub const CAPTURE_SAMPLE_RATE_HZ : Int32 = 16_000
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum CaptureStatus {
   Unavailable
   Idle
@@ -11,7 +12,7 @@ pub(all) enum CaptureStatus {
   Recording
   Denied
   Failed
-} derive(Debug, Eq)
+}
 
 ///|
 pub extend CaptureStatus with @moonbitlang/core/debug.Debug::{to_repr}
@@ -20,7 +21,7 @@ pub extend CaptureStatus with @moonbitlang/core/debug.Debug::{to_repr}
 pub extend CaptureStatus with Eq::{not_equal, equal}
 
 ///|
-fn decode_capture_status(code : Int) -> CaptureStatus {
+fn decode_capture_status(code : Int32) -> CaptureStatus {
   match code {
     0 => Unavailable
     1 => Idle
@@ -55,7 +56,7 @@ pub fn capture_stop() -> Unit {
 /// Reads at most `out.length()` signed PCM16 samples, oldest first. Returns
 /// zero when no samples are ready. Reading outside `Recording` is an error;
 /// callers must check `capture_status`. The destination must be nonempty.
-pub fn capture_read(out : FixedArray[Int]) -> Int {
+pub fn capture_read(out : FixedArray[Int32]) -> Int32 {
   if out.length() == 0 {
     abort("capture_read requires a nonempty destination")
   }
@@ -72,7 +73,7 @@ pub fn capture_read(out : FixedArray[Int]) -> Int {
 ///|
 /// Samples discarded because the Host's bounded capture queue filled.
 /// Resets to zero when a new capture session starts.
-pub fn capture_dropped_samples() -> Int {
+pub fn capture_dropped_samples() -> Int32 {
   let count = @sound_runtime.capture_dropped()
   if count < 0 {
     abort("capture Host returned a negative drop count")

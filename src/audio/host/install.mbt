@@ -2,11 +2,11 @@
 /// Installs the primitive sound operations supplied by one SDK-owned Host.
 /// Application packages must not import this Host-only adapter.
 pub fn install(
-  play_sound~ : (UInt, Bool) -> Int?,
-  pause_playback~ : (Int) -> Unit,
-  resume_playback~ : (Int) -> Unit,
-  stop_playback~ : (Int) -> Unit,
-  playback_position_us~ : (Int) -> Int64?,
+  play_sound~ : (UInt32, Bool) -> Int32?,
+  pause_playback~ : (Int32) -> Unit,
+  resume_playback~ : (Int32) -> Unit,
+  stop_playback~ : (Int32) -> Unit,
+  playback_position_us~ : (Int32) -> Int64?,
 ) -> Unit {
   @sound_runtime.install(
     @sound_runtime.SoundRuntime::new(

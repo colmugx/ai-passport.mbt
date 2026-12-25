@@ -2,20 +2,20 @@
 /// Primitive full-duplex capture operations supplied by the active Host.
 /// Status codes are stable inside the co-versioned SDK/Host release only.
 pub struct CaptureRuntime {
-  priv start : () -> Int
-  priv status : () -> Int
+  priv start : () -> Int32
+  priv status : () -> Int32
   priv stop : () -> Unit
-  priv read : (FixedArray[Int]) -> Int
-  priv dropped : () -> Int
+  priv read : (FixedArray[Int32]) -> Int32
+  priv dropped : () -> Int32
 }
 
 ///|
 pub fn CaptureRuntime::new(
-  start~ : () -> Int,
-  status~ : () -> Int,
+  start~ : () -> Int32,
+  status~ : () -> Int32,
   stop~ : () -> Unit,
-  read~ : (FixedArray[Int]) -> Int,
-  dropped~ : () -> Int,
+  read~ : (FixedArray[Int32]) -> Int32,
+  dropped~ : () -> Int32,
 ) -> CaptureRuntime {
   { start, status, stop, read, dropped, }
 }
@@ -45,12 +45,12 @@ fn require_capture() -> CaptureRuntime {
 }
 
 ///|
-pub fn capture_start() -> Int {
+pub fn capture_start() -> Int32 {
   (require_capture().start)()
 }
 
 ///|
-pub fn capture_status() -> Int {
+pub fn capture_status() -> Int32 {
   (require_capture().status)()
 }
 
@@ -60,11 +60,11 @@ pub fn capture_stop() -> Unit {
 }
 
 ///|
-pub fn capture_read(out : FixedArray[Int]) -> Int {
+pub fn capture_read(out : FixedArray[Int32]) -> Int32 {
   (require_capture().read)(out)
 }
 
 ///|
-pub fn capture_dropped() -> Int {
+pub fn capture_dropped() -> Int32 {
   (require_capture().dropped)()
 }

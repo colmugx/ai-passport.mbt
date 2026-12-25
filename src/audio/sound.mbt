@@ -7,5 +7,5 @@
 /// imply that every future audio source must live in a sound bank.
 pub(open) trait Sound {
   /// The stable sound-bank entry ordinal generated from `passport.toml`.
-  fn resource_id(Self) -> UInt
+  fn resource_id(Self) -> UInt32
 }

@@ -6,17 +6,17 @@
 ///|
 /// A source with fixed readings; a `None` field models an unavailable reading.
 struct FixedSource {
-  percent_value : Int?
-  millivolts_value : Int?
+  percent_value : Int32?
+  millivolts_value : Int32?
 }
 
 ///|
-impl BatterySource for FixedSource with fn percent(self) -> Int? {
+impl BatterySource for FixedSource with fn percent(self) -> Int32? {
   self.percent_value
 }
 
 ///|
-impl BatterySource for FixedSource with fn millivolts(self) -> Int? {
+impl BatterySource for FixedSource with fn millivolts(self) -> Int32? {
   self.millivolts_value
 }
 
@@ -24,18 +24,18 @@ impl BatterySource for FixedSource with fn millivolts(self) -> Int? {
 /// Counts how many times each slot was actually read from the source, to
 /// prove the cache never polls implicitly.
 struct CountingSource {
-  mut percent_reads : Int
-  mut millivolt_reads : Int
+  mut percent_reads : Int32
+  mut millivolt_reads : Int32
 }
 
 ///|
-impl BatterySource for CountingSource with fn percent(self) -> Int? {
+impl BatterySource for CountingSource with fn percent(self) -> Int32? {
   self.percent_reads += 1
   Some(55)
 }
 
 ///|
-impl BatterySource for CountingSource with fn millivolts(self) -> Int? {
+impl BatterySource for CountingSource with fn millivolts(self) -> Int32? {
   self.millivolt_reads += 1
   Some(3700)
 }
@@ -48,13 +48,13 @@ struct NullSource {
 }
 
 ///|
-impl BatterySource for NullSource with fn percent(self) -> Int? {
+impl BatterySource for NullSource with fn percent(self) -> Int32? {
   let _ = self
   None
 }
 
 ///|
-impl BatterySource for NullSource with fn millivolts(self) -> Int? {
+impl BatterySource for NullSource with fn millivolts(self) -> Int32? {
   let _ = self
   None
 }

@@ -3,11 +3,11 @@
 /// an SDK implementation boundary: application packages use `@audio`, never
 /// this type.
 pub struct SoundRuntime {
-  priv play_sound : (UInt, Bool) -> Int?
-  priv pause_playback : (Int) -> Unit
-  priv resume_playback : (Int) -> Unit
-  priv stop_playback : (Int) -> Unit
-  priv playback_position_us : (Int) -> Int64?
+  priv play_sound : (UInt32, Bool) -> Int32?
+  priv pause_playback : (Int32) -> Unit
+  priv resume_playback : (Int32) -> Unit
+  priv stop_playback : (Int32) -> Unit
+  priv playback_position_us : (Int32) -> Int64?
 }
 
 ///|
@@ -15,11 +15,11 @@ pub struct SoundRuntime {
 /// and playback handles remain primitive at this boundary; no application
 /// type or Host implementation detail crosses it.
 pub fn SoundRuntime::new(
-  play_sound~ : (UInt, Bool) -> Int?,
-  pause_playback~ : (Int) -> Unit,
-  resume_playback~ : (Int) -> Unit,
-  stop_playback~ : (Int) -> Unit,
-  playback_position_us~ : (Int) -> Int64?,
+  play_sound~ : (UInt32, Bool) -> Int32?,
+  pause_playback~ : (Int32) -> Unit,
+  resume_playback~ : (Int32) -> Unit,
+  stop_playback~ : (Int32) -> Unit,
+  playback_position_us~ : (Int32) -> Int64?,
 ) -> SoundRuntime {
   {
     play_sound,
@@ -58,26 +58,26 @@ fn require_runtime() -> SoundRuntime {
 }
 
 ///|
-pub fn play(sound_id : UInt, looping : Bool) -> Int? {
+pub fn play(sound_id : UInt32, looping : Bool) -> Int32? {
   (require_runtime().play_sound)(sound_id, looping)
 }
 
 ///|
-pub fn pause(handle : Int) -> Unit {
+pub fn pause(handle : Int32) -> Unit {
   (require_runtime().pause_playback)(handle)
 }
 
 ///|
-pub fn resume_playback(handle : Int) -> Unit {
+pub fn resume_playback(handle : Int32) -> Unit {
   (require_runtime().resume_playback)(handle)
 }
 
 ///|
-pub fn stop(handle : Int) -> Unit {
+pub fn stop(handle : Int32) -> Unit {
   (require_runtime().stop_playback)(handle)
 }
 
 ///|
-pub fn position(handle : Int) -> Int64? {
+pub fn position(handle : Int32) -> Int64? {
   (require_runtime().playback_position_us)(handle)
 }
