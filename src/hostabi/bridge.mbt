@@ -27,9 +27,9 @@
 /// forward, so `Clock::monotonic_ms` never rewinds even if the host hands an
 /// equal or earlier timestamp.
 pub struct HostBridge {
-  priv store_u16 : (Int, Int) -> Unit
-  priv battery_percent : () -> Int
-  priv scratch_row : FixedArray[Int]
+  priv store_u16 : (Int32, Int32) -> Unit
+  priv battery_percent : () -> Int32
+  priv scratch_row : FixedArray[Int32]
   priv mut dirty : Bool
   priv mut now_us : Int64
 }
@@ -47,8 +47,8 @@ pub struct HostBridge {
 ///
 /// The bridge starts clean and at `monotonic_ms == 0`.
 pub fn HostBridge::new(
-  store_u16~ : (Int, Int) -> Unit,
-  battery_percent~ : () -> Int,
+  store_u16~ : (Int32, Int32) -> Unit,
+  battery_percent~ : () -> Int32,
 ) -> HostBridge {
   {
     store_u16,
@@ -134,7 +134,7 @@ pub extend HostBridge with @colmugx/ai-passport/driver.DisplaySink::{present}
 /// through as `Some`.
 pub impl @battery.BatterySource for HostBridge with fn percent(
   self : HostBridge,
-) -> Int? {
+) -> Int32? {
   let raw = (self.battery_percent)()
   if raw < 0 {
     None
@@ -154,7 +154,7 @@ pub extend HostBridge with @colmugx/ai-passport/battery.BatterySource::{
 /// Millivolts have no ABI v0 import, so this source never offers them.
 pub impl @battery.BatterySource for HostBridge with fn millivolts(
   self : HostBridge,
-) -> Int? {
+) -> Int32? {
   let _ = self
   None
 }
@@ -164,7 +164,7 @@ pub impl @battery.BatterySource for HostBridge with fn millivolts(
 /// whole milliseconds (`now_us / 1000`, integer division). Values fit `Int`
 /// for any realistic run length; like every `Clock`, consumers must compare
 /// deltas, never absolute values.
-pub impl @driver.Clock for HostBridge with fn monotonic_ms(self : HostBridge) -> Int {
+pub impl @driver.Clock for HostBridge with fn monotonic_ms(self : HostBridge) -> Int32 {
   (self.now_us / 1000L).to_int()
 }
 
@@ -180,7 +180,7 @@ pub extend HostBridge with @colmugx/ai-passport/driver.Clock::{
 /// Application-requested suspension uses the separate `@power` contract.
 pub impl @driver.Clock for HostBridge with fn sleep_ms(
   self : HostBridge,
-  ms~ : Int,
+  ms~ : Int32,
 ) -> Unit {
   let _ = self
   let _ = ms

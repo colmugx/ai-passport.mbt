@@ -11,13 +11,13 @@
 /// output, or the device's existing silent startup facts when the App had
 /// none), so a freshly created mirror crosses no redundant write.
 pub struct DeviceAudioMirror {
-  mut applied_volume : Int
+  mut applied_volume : Int32
   mut applied_muted : Bool
 }
 
 ///|
 pub fn DeviceAudioMirror::DeviceAudioMirror(
-  initial_volume~ : Int,
+  initial_volume~ : Int32,
   initial_muted~ : Bool,
 ) -> DeviceAudioMirror {
   { applied_volume: initial_volume, applied_muted: initial_muted, }
@@ -33,7 +33,7 @@ pub fn DeviceAudioMirror::DeviceAudioMirror(
 /// adapter.
 pub fn DeviceAudioMirror::sync(
   self : DeviceAudioMirror,
-  volume : Int,
+  volume : Int32,
   muted~ : Bool,
 ) -> Unit {
   if volume != self.applied_volume || muted != self.applied_muted {

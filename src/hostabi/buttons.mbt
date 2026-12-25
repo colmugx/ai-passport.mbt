@@ -7,7 +7,7 @@
 ///
 /// Fixture apps call this at the top of `passport_input` before forwarding to
 /// `InputState::press` / `InputState::release`.
-pub fn to_button(code : Int) -> @input.Button? {
+pub fn to_button(code : Int32) -> @input.Button? {
   if code == BTN_UP {
     Some(@input.Up)
   } else if code == BTN_DOWN {

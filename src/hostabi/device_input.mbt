@@ -7,6 +7,6 @@
 /// does is owned solely by the portable App, exactly as on the Wasm/Web
 /// path. The C encoding matches the frozen ABI v0 wire codes, so the
 /// shared `to_button` decoder stays the single mapping.
-pub fn device_button(code : Int) -> @input.Button? {
+pub fn device_button(code : Int32) -> @input.Button? {
   to_button(code)
 }
