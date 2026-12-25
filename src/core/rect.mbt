@@ -43,10 +43,10 @@ fn Rect::is_empty(self : Rect) -> Bool {
 /// ```
 pub fn Rect::contains(self : Rect, x~ : Int, y~ : Int) -> Bool {
   !self.is_empty() &&
-  x >= self.x &&
-  x < self.x + self.w &&
-  y >= self.y &&
-  y < self.y + self.h
+  x.to_int64() >= self.x.to_int64() &&
+  x.to_int64() < self.x.to_int64() + self.w.to_int64() &&
+  y.to_int64() >= self.y.to_int64() &&
+  y.to_int64() < self.y.to_int64() + self.h.to_int64()
 }
 
 ///|
@@ -66,10 +66,10 @@ pub fn Rect::contains(self : Rect, x~ : Int, y~ : Int) -> Bool {
 pub fn Rect::intersects(self : Rect, other~ : Rect) -> Bool {
   !self.is_empty() &&
   !other.is_empty() &&
-  self.x < other.x + other.w &&
-  other.x < self.x + self.w &&
-  self.y < other.y + other.h &&
-  other.y < self.y + self.h
+  self.x.to_int64() < other.x.to_int64() + other.w.to_int64() &&
+  other.x.to_int64() < self.x.to_int64() + self.w.to_int64() &&
+  self.y.to_int64() < other.y.to_int64() + other.h.to_int64() &&
+  other.y.to_int64() < self.y.to_int64() + self.h.to_int64()
 }
 
 ///|
@@ -94,12 +94,21 @@ pub fn Rect::intersection(self : Rect, other~ : Rect) -> Rect? {
   if self.is_empty() || other.is_empty() {
     None
   } else {
-    let x1 = self.x.max(other.x)
-    let y1 = self.y.max(other.y)
-    let x2 = (self.x + self.w).min(other.x + other.w)
-    let y2 = (self.y + self.h).min(other.y + other.h)
+    let x1 = self.x.to_int64().max(other.x.to_int64())
+    let y1 = self.y.to_int64().max(other.y.to_int64())
+    let x2 = (self.x.to_int64() + self.w.to_int64()).min(
+      other.x.to_int64() + other.w.to_int64(),
+    )
+    let y2 = (self.y.to_int64() + self.h.to_int64()).min(
+      other.y.to_int64() + other.h.to_int64(),
+    )
     if x1 < x2 && y1 < y2 {
-      Some({ x: x1, y: y1, w: x2 - x1, h: y2 - y1, })
+      Some({
+        x: x1.to_int(),
+        y: y1.to_int(),
+        w: (x2 - x1).to_int(),
+        h: (y2 - y1).to_int(),
+      })
     } else {
       None
     }

@@ -7,19 +7,19 @@ import {
 }
 
 // Values
-pub const CHAR_ADVANCE : Int = 5
+pub const CHAR_ADVANCE : Int32 = 5
 
-pub const LINE_HEIGHT : Int = 6
+pub const LINE_HEIGHT : Int32 = 6
 
-pub fn backlight_level() -> Int?
+pub fn backlight_level() -> Int32?
 
 pub fn display_info() -> DisplayInfo
 
-pub fn set_backlight(Int) -> Bool
+pub fn set_backlight(Int32) -> Bool
 
-pub fn text_height(text~ : String) -> Int
+pub fn text_height(text~ : String) -> Int32
 
-pub fn text_width(text~ : String) -> Int
+pub fn text_width(text~ : String) -> Int32
 
 // Errors
 
@@ -27,26 +27,28 @@ pub fn text_width(text~ : String) -> Int
 pub struct Canvas {
   // private fields
 }
+pub fn Canvas::blit_indexed_layer(Self, layer~ : IndexedLayer, scroll_x~ : Int32) -> Unit
 pub fn Canvas::clear(Self, color~ : @core.Color) -> Unit
-pub fn Canvas::fill_rect(Self, x~ : Int, y~ : Int, w~ : Int, h~ : Int, color~ : @core.Color) -> Unit
+pub fn Canvas::fill_rect(Self, x~ : Int32, y~ : Int32, w~ : Int32, h~ : Int32, color~ : @core.Color) -> Unit
 pub fn Canvas::for_display() -> Self
 pub fn Canvas::frame_view(Self) -> FrameView
-pub fn Canvas::height(Self) -> Int
-pub fn Canvas::line(Self, x0~ : Int, y0~ : Int, x1~ : Int, y1~ : Int, color~ : @core.Color) -> Unit
+pub fn Canvas::height(Self) -> Int32
+pub fn Canvas::line(Self, x0~ : Int32, y0~ : Int32, x1~ : Int32, y1~ : Int32, color~ : @core.Color) -> Unit
 pub fn Canvas::logical() -> Self
-pub fn Canvas::new(width~ : Int, height~ : Int) -> Self
-pub fn Canvas::pixel(Self, x~ : Int, y~ : Int, color~ : @core.Color) -> Unit
-pub fn Canvas::rect(Self, x~ : Int, y~ : Int, w~ : Int, h~ : Int, color~ : @core.Color) -> Unit
-pub fn Canvas::sprite(Self, sheet~ : SpriteSheet, frame~ : Int, x~ : Int, y~ : Int) -> Unit
-pub fn Canvas::text(Self, text~ : String, x~ : Int, y~ : Int, color~ : @core.Color) -> Unit
-pub fn Canvas::width(Self) -> Int
+pub fn Canvas::new(width~ : Int32, height~ : Int32) -> Self
+pub fn Canvas::pixel(Self, x~ : Int32, y~ : Int32, color~ : @core.Color) -> Unit
+pub fn Canvas::rect(Self, x~ : Int32, y~ : Int32, w~ : Int32, h~ : Int32, color~ : @core.Color) -> Unit
+pub fn Canvas::sprite(Self, sheet~ : SpriteSheet, frame~ : Int32, x~ : Int32, y~ : Int32) -> Unit
+pub fn Canvas::text(Self, text~ : String, x~ : Int32, y~ : Int32, color~ : @core.Color) -> Unit
+pub fn Canvas::width(Self) -> Int32
 
+#derive(Eq, @debug.Debug)
 pub(all) struct DisplayInfo {
-  width : Int
-  height : Int
+  width : Int32
+  height : Int32
   monochrome : Bool
   has_backlight : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn DisplayInfo::equal(Self, Self) -> Bool
 pub fn DisplayInfo::not_equal(Self, Self) -> Bool
 pub fn DisplayInfo::to_repr(Self) -> @debug.Repr
@@ -54,17 +56,23 @@ pub fn DisplayInfo::to_repr(Self) -> @debug.Repr
 pub struct FrameView {
   // private fields
 }
-pub fn FrameView::copy_rgb565_row(Self, y~ : Int, out~ : FixedArray[Int]) -> Int
-pub fn FrameView::height(Self) -> Int
-pub fn FrameView::width(Self) -> Int
+pub fn FrameView::copy_rgb565_row(Self, y~ : Int32, out~ : FixedArray[Int32]) -> Int32
+pub fn FrameView::height(Self) -> Int32
+pub fn FrameView::present_borrowed(Self, (FixedArray[UInt16], Int32, Int32) -> Unit) -> Unit
+pub fn FrameView::width(Self) -> Int32
+
+pub struct IndexedLayer {
+  // private fields
+}
+pub fn IndexedLayer::new(width~ : Int32, height~ : Int32, scale? : Int32, palette~ : Array[@core.Color], indices~ : Bytes, transparent_index? : Int32) -> Self
 
 pub(all) struct SpriteSheet {
   // private fields
 }
-pub fn SpriteSheet::frame_count(Self) -> Int
-pub fn SpriteSheet::frame_height(Self) -> Int
-pub fn SpriteSheet::frame_width(Self) -> Int
-pub fn SpriteSheet::from_colors(frame_width~ : Int, frame_height~ : Int, pixels~ : Array[@core.Color?]) -> Self
+pub fn SpriteSheet::frame_count(Self) -> Int32
+pub fn SpriteSheet::frame_height(Self) -> Int32
+pub fn SpriteSheet::frame_width(Self) -> Int32
+pub fn SpriteSheet::from_colors(frame_width~ : Int32, frame_height~ : Int32, pixels~ : Array[@core.Color?]) -> Self
 
 // Type aliases
 

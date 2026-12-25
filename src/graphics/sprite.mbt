@@ -160,10 +160,8 @@ pub fn Canvas::sprite(
   if frame < 0 || frame >= sheet.frame_count() {
     return
   }
-  let x0 = x.max(0)
-  let y0 = y.max(0)
-  let x1 = (x + frame_width).min(self.width)
-  let y1 = (y + frame_height).min(self.height)
+  let (x0, x1) = clip_span(x, frame_width, self.width)
+  let (y0, y1) = clip_span(y, frame_height, self.height)
   if x0 >= x1 || y0 >= y1 {
     return
   }
@@ -178,6 +176,128 @@ pub fn Canvas::sprite(
       let value = sheet_pixels[sheet_row + (px - x)]
       if value != -1 {
         canvas_pixels[canvas_row + px] = value.to_uint16()
+      }
+    }
+  }
+}
+
+///|
+/// Flash-friendly indexed scenery layer with a pre-baked RGB565 palette and
+/// immutable `Bytes` pixel indices (stored in `.rodata` Flash on ESP32, 0 RAM).
+pub struct IndexedLayer {
+  priv width : Int
+  priv height : Int
+  priv scale : Int
+  priv palette : FixedArray[UInt16]
+  priv indices : Bytes
+  priv transparent_index : Int
+}
+
+///|
+/// Constructs an `IndexedLayer`, pre-baking its palette to RGB565 once so
+/// per-frame blitting performs zero color conversion.
+pub fn IndexedLayer::new(
+  width~ : Int,
+  height~ : Int,
+  scale? : Int = 1,
+  palette~ : Array[@core.Color],
+  indices~ : Bytes,
+  transparent_index? : Int = -1,
+) -> IndexedLayer {
+  if width <= 0 || height <= 0 || scale <= 0 {
+    abort("IndexedLayer::new: dimensions and scale must be positive")
+  }
+  if indices.length() != width * height {
+    abort("IndexedLayer::new: indices length must equal width * height")
+  }
+  let baked : FixedArray[UInt16] = FixedArray::make(palette.length(), 0)
+  for i in 0..<palette.length() {
+    baked[i] = palette[i].to_rgb565().to_uint16()
+  }
+  { width, height, scale, palette: baked, indices, transparent_index }
+}
+
+///|
+fn ping_pong_col(world_x : Int, width : Int) -> Int {
+  let period = width * 2
+  let phase = (world_x % period + period) % period
+  if phase < width {
+    phase
+  } else {
+    period - 1 - phase
+  }
+}
+
+///|
+/// High-speed row-major parallax layer blit with ping-pong horizontal tiling
+/// and pre-baked RGB565 palette lookup. Precomputes the horizontal column map
+/// once per frame (eliminating inner-loop modulo) and writes scanlines
+/// sequentially for optimal CPU cache locality.
+pub fn Canvas::blit_indexed_layer(
+  self : Canvas,
+  layer~ : IndexedLayer,
+  scroll_x~ : Int,
+) -> Unit {
+  let scale = layer.scale
+  let cols = self.width / scale
+  let rows = (self.height / scale).min(layer.height)
+  if cols <= 0 || rows <= 0 {
+    return
+  }
+  let col_map : FixedArray[Int] = FixedArray::make(cols, 0)
+  for x in 0..<cols {
+    col_map[x] = ping_pong_col(x + scroll_x, layer.width)
+  }
+  let pixels = self.pixels
+  let canvas_w = self.width
+  let layer_w = layer.width
+  let indices = layer.indices
+  let palette = layer.palette
+  let transparent = layer.transparent_index
+  if scale == 1 {
+    for y in 0..<rows {
+      let src_row = y * layer_w
+      let dst_row = y * canvas_w
+      for x in 0..<cols {
+        let idx = indices[src_row + col_map[x]].to_int()
+        if idx != transparent {
+          pixels[dst_row + x] = palette[idx]
+        }
+      }
+    }
+  } else if scale == 2 {
+    for y in 0..<rows {
+      let src_row = y * layer_w
+      let dst_row0 = y * 2 * canvas_w
+      let dst_row1 = dst_row0 + canvas_w
+      for x in 0..<cols {
+        let idx = indices[src_row + col_map[x]].to_int()
+        if idx != transparent {
+          let c = palette[idx]
+          let dx = x * 2
+          pixels[dst_row0 + dx] = c
+          pixels[dst_row0 + dx + 1] = c
+          pixels[dst_row1 + dx] = c
+          pixels[dst_row1 + dx + 1] = c
+        }
+      }
+    }
+  } else {
+    for y in 0..<rows {
+      let src_row = y * layer_w
+      let py = y * scale
+      for x in 0..<cols {
+        let idx = indices[src_row + col_map[x]].to_int()
+        if idx != transparent {
+          let c = palette[idx]
+          let px = x * scale
+          for dy in 0..<scale {
+            let dst_row = (py + dy) * canvas_w + px
+            for dx in 0..<scale {
+              pixels[dst_row + dx] = c
+            }
+          }
+        }
       }
     }
   }
