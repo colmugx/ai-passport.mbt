@@ -104,3 +104,14 @@ pub fn FrameView::copy_rgb565_row(
 pub fn Canvas::frame_view(self : Canvas) -> FrameView {
   { width: self.width, height: self.height, pixels: self.pixels, }
 }
+
+///|
+/// Invokes `sink` synchronously with the frame's borrowed RGB565 storage and
+/// logical dimensions, enabling 1-call zero-copy DMA presentation on physical
+/// Hosts without returning mutable storage to callers.
+pub fn FrameView::present_borrowed(
+  self : FrameView,
+  sink : (FixedArray[UInt16], Int, Int) -> Unit,
+) -> Unit {
+  sink(self.pixels, self.width, self.height)
+}

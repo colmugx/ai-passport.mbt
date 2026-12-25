@@ -23,16 +23,23 @@ pub fn Canvas::rect(
   if w <= 0 || h <= 0 {
     return
   }
-  // Visible window of the rectangle, clipped exactly like fill_rect.
-  let cx0 = x.max(0)
-  let cy0 = y.max(0)
-  let cx1 = (x + w).min(self.width)
-  let cy1 = (y + h).min(self.height)
+  let (cx0, cx1) = clip_span(x, w, self.width)
+  let (cy0, cy1) = clip_span(y, h, self.height)
   if cx0 >= cx1 || cy0 >= cy1 {
     return
   }
-  let right = x + w - 1
-  let bottom = y + h - 1
+  let right64 = x.to_int64() + w.to_int64() - 1L
+  let bottom64 = y.to_int64() + h.to_int64() - 1L
+  let right = if right64 >= 0L && right64 < self.width.to_int64() {
+    right64.to_int()
+  } else {
+    -1
+  }
+  let bottom = if bottom64 >= 0L && bottom64 < self.height.to_int64() {
+    bottom64.to_int()
+  } else {
+    -1
+  }
   let value = color.to_rgb565().to_uint16()
   let pixels = self.pixels
   let width = self.width

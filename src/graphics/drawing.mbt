@@ -76,10 +76,8 @@ pub fn Canvas::fill_rect(
   if w <= 0 || h <= 0 {
     return
   }
-  let x0 = x.max(0)
-  let y0 = y.max(0)
-  let x1 = (x + w).min(self.width)
-  let y1 = (y + h).min(self.height)
+  let (x0, x1) = clip_span(x, w, self.width)
+  let (y0, y1) = clip_span(y, h, self.height)
   if x0 >= x1 || y0 >= y1 {
     return
   }
