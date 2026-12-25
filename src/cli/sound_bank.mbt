@@ -11,13 +11,13 @@
 ///
 /// Each entry is an absolute u32 byte offset followed by a u32 sample count.
 /// Sound IDs are entry ordinals. Payloads are contiguous PCM16 LE bytes.
-pub const SOUND_BANK_VERSION : Int = 1
+pub const SOUND_BANK_VERSION : Int32 = 1
 
 ///|
-pub const SOUND_BANK_HEADER_SIZE : Int = 16
+pub const SOUND_BANK_HEADER_SIZE : Int32 = 16
 
 ///|
-pub const SOUND_BANK_ENTRY_SIZE : Int = 8
+pub const SOUND_BANK_ENTRY_SIZE : Int32 = 8
 
 ///|
 /// Co-versioned bank filename emitted for every Host, including an empty bank
@@ -30,10 +30,11 @@ const SOUND_BANK_MAX_SIZE : Int64 = 0x7fff_ffffL
 ///|
 /// Filesystem-free compiler input. The caller owns path resolution and file
 /// reads; this layer owns every metadata, PCM and wire-format invariant.
+#derive(Eq, Debug)
 pub(all) struct SoundInput {
   entry : SoundEntry
   pcm : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.
@@ -46,12 +47,13 @@ pub extend SoundInput with @moonbitlang/core/debug.Debug::{to_repr}
 ///|
 /// One validated declaration in the source-of-truth sound metadata mapping.
 /// IDs and symbols are shared by generated MoonBit bindings and sound banks.
+#derive(Eq, Debug)
 pub(all) struct SoundMetadata {
-  id : Int
+  id : Int32
   name : String
   symbol : String
   source : String
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.
@@ -63,14 +65,15 @@ pub extend SoundMetadata with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
 /// One validated sound and its exact location in the emitted bank.
+#derive(Eq, Debug)
 pub(all) struct CompiledSound {
-  id : Int
+  id : Int32
   name : String
   symbol : String
   source : String
-  offset : Int
-  sample_count : Int
-} derive(Eq, Debug)
+  offset : Int32
+  sample_count : Int32
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.
@@ -82,10 +85,11 @@ pub extend CompiledSound with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
 /// The single compiler result consumed by generated mappings and all Hosts.
+#derive(Eq, Debug)
 pub(all) struct SoundCompilation {
   sounds : Array[CompiledSound]
   bank : Bytes
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.
@@ -146,7 +150,7 @@ fn sound_symbol(name : String) -> String raise {
 }
 
 ///|
-fn SoundMetadataCompiler::new(capacity : Int) -> SoundMetadataCompiler {
+fn SoundMetadataCompiler::new(capacity : Int32) -> SoundMetadataCompiler {
   {
     names: Set([], capacity~),
     symbols: Set([], capacity~),

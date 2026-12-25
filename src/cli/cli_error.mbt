@@ -6,9 +6,10 @@
 
 ///|
 /// CLI failure with a user-facing message.
+#derive(Eq, Debug)
 pub(all) suberror CliError {
   Fail(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.

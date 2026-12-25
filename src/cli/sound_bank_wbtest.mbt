@@ -1,11 +1,11 @@
 ///|
 priv struct ParsedSoundBankEntry {
-  offset : Int
-  sample_count : Int
+  offset : Int32
+  sample_count : Int32
 }
 
 ///|
-fn read_u16_le(bank : Bytes, at : Int) -> Int raise {
+fn read_u16_le(bank : Bytes, at : Int32) -> Int32 raise {
   guard at >= 0 && at + 2 <= bank.length() else {
     fail_cli("sound bank is truncated")
   }
@@ -13,7 +13,7 @@ fn read_u16_le(bank : Bytes, at : Int) -> Int raise {
 }
 
 ///|
-fn read_u32_le(bank : Bytes, at : Int) -> Int raise {
+fn read_u32_le(bank : Bytes, at : Int32) -> Int32 raise {
   guard at >= 0 && at + 4 <= bank.length() else {
     fail_cli("sound bank is truncated")
   }
