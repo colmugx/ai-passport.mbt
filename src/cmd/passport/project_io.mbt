@@ -4,7 +4,7 @@
 
 ///|
 async fn read_text_file(path : String) -> String {
-  @fs.read_file(path).text() catch {
+  @fs.read_text(path) catch {
     _ => @cli.fail_cli("cannot read \{path}")
   }
 }

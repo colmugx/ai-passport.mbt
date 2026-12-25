@@ -23,7 +23,7 @@ async fn compile_project_sounds(
     guard @fs.kind(resolved) is Regular else {
       @cli.fail_cli("sound source is not a file: \{sound.source}")
     }
-    let pcm = @fs.read_file(resolved).binary() catch {
+    let pcm = @fs.read_binary(resolved) catch {
       _ => @cli.fail_cli("cannot read sound source: \{sound.source}")
     }
     inputs.push({ entry: sound, pcm, })
@@ -36,7 +36,7 @@ async fn write_sound_bank(
   path : String,
   compilation : @cli.SoundCompilation,
 ) -> Unit {
-  @fs.write_file(path, compilation.bank) catch {
+  @fs.write_binary(path, compilation.bank) catch {
     _ => @cli.fail_cli("cannot write sound bank to \{path}")
   }
 }
