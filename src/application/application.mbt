@@ -22,7 +22,7 @@ pub(open) trait Application {
   /// Render the logical frame now. `battery_percent` is the Host's
   /// best-effort reading (`None` = unknown). Returns the logical frame to
   /// present.
-  fn render(Self, battery_percent : Int?) -> @graphics.FrameView
+  fn render(Self, battery_percent : Int32?) -> @graphics.FrameView
   /// The application's desired audio output state, or `None` when the
   /// application has none (a no-audio application expresses no fake music
   /// state). Hosts never translate `None` into an invented volume or mute,

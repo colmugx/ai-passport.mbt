@@ -1,10 +1,11 @@
 ///|
 /// Why the application last resumed from an explicit sleep request.
+#derive(Eq, Debug)
 pub(all) enum WakeReason {
   Button
   Timer
   Other
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend WakeReason with Eq::{not_equal, equal}
@@ -13,7 +14,7 @@ pub extend WakeReason with Eq::{not_equal, equal}
 pub extend WakeReason with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
-fn request(wake_after_ms : Int) -> Bool {
+fn request(wake_after_ms : Int32) -> Bool {
   match @power_runtime.request(wake_after_ms) {
     0 => false
     1 => true
@@ -32,7 +33,7 @@ pub fn request_sleep() -> Bool {
 ///|
 /// Also wakes after the given delay, in milliseconds, if no button is used.
 /// The delay must be 1..86,400,000 (one day).
-pub fn request_timed_sleep(wake_after_ms : Int) -> Bool {
+pub fn request_timed_sleep(wake_after_ms : Int32) -> Bool {
   if wake_after_ms <= 0 || wake_after_ms > 86_400_000 {
     abort("timed sleep duration must be 1..86400000 ms")
   }

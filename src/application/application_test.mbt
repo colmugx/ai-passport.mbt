@@ -3,9 +3,9 @@
 /// and is consumed through the trait object — exactly the downstream shape
 /// the generated Host entries rely on.
 struct ProbeApp {
-  mut updates : Int
+  mut updates : Int32
   mut last_now_us : Int64
-  mut last_battery : Int?
+  mut last_battery : Int32?
   mut pressed_ok : Bool?
 }
 
@@ -32,7 +32,7 @@ impl @application.Application for ProbeApp with fn button(
 ///|
 impl @application.Application for ProbeApp with fn render(
   self,
-  battery_percent : Int?,
+  battery_percent : Int32?,
 ) -> @graphics.FrameView {
   self.last_battery = battery_percent
   @graphics.Canvas::logical().frame_view()

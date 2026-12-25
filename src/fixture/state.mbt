@@ -12,12 +12,12 @@
 ///|
 /// Highest selection row index (rows are `y = 20 + sel * 8`, `sel` in
 /// `0..=9`; frozen contract).
-const SEL_MAX : Int = 9
+const SEL_MAX : Int32 = 9
 
 ///|
 /// Fixture master volume mirrored to the host once at init; drives the
 /// volume bar height `160 * volume / 100 = 112` rows (frozen contract).
-const FIXTURE_VOLUME : Int = 70
+const FIXTURE_VOLUME : Int32 = 70
 
 ///|
 /// All fixture state. Constructed once during toplevel initialization and
@@ -28,13 +28,13 @@ struct FixtureState {
   input : @input.InputState
   battery : @battery.Battery
   /// Frame index `N` (the first `passport_frame` call is frame 0).
-  mut frame : Int
+  mut frame : Int32
   /// Selection row index, `0..=9`.
-  mut sel : Int
+  mut sel : Int32
   /// Mute flag: true draws the white block and reports `host_set_muted(1)`.
   mut muted : Bool
   /// Master volume (fixture constant 70), mirrored to the host at init.
-  volume : Int
+  volume : Int32
 }
 
 ///|

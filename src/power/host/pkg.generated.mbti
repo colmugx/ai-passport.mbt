@@ -2,7 +2,7 @@
 package "colmugx/ai-passport/power/host"
 
 // Values
-pub fn install_power(request~ : (Int) -> Int, wake_reason~ : () -> Int) -> Unit
+pub fn install_power(request~ : (Int32) -> Int32, wake_reason~ : () -> Int32) -> Unit
 
 // Errors
 

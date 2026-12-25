@@ -2,6 +2,7 @@
 /// Host facts for one application frame tick. Every field is a generic
 /// Host fact; the application alone decides what it means for its own
 /// simulation.
+#derive(Eq, Debug)
 pub(all) struct FrameContext {
   /// Monotonic host time in microseconds. Applications must compare deltas,
   /// never absolute values (the same discipline as `@driver.Clock`).
@@ -12,7 +13,7 @@ pub(all) struct FrameContext {
   /// physical Host reports its measured hardware lead. The application
   /// receives the fact and must not test Host ids.
   presentation_lead_us : Int64
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.
