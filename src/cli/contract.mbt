@@ -61,6 +61,61 @@ pub extend HostDependency with Eq::{not_equal, equal}
 pub extend HostDependency with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
+/// Logical display rasterization mode declared in `passport.toml` (`[display]`).
+pub(all) enum DisplayMode {
+  Framebuffer
+  Strip
+} derive(Eq, Debug)
+
+///|
+pub extend DisplayMode with Eq::{not_equal, equal}
+
+///|
+pub extend DisplayMode with @moonbitlang/core/debug.Debug::{to_repr}
+
+///|
+/// AOT display geometry & scaling declared in `passport.toml` (`[display]`).
+pub(all) struct DisplayConfig {
+  width : Int
+  height : Int
+  scale : Int
+  mode : DisplayMode
+} derive(Eq, Debug)
+
+///|
+pub extend DisplayConfig with Eq::{not_equal, equal}
+
+///|
+pub extend DisplayConfig with @moonbitlang/core/debug.Debug::{to_repr}
+
+///|
+pub fn DisplayConfig::default() -> DisplayConfig {
+  { width: 240, height: 320, scale: 1, mode: Framebuffer, }
+}
+
+///|
+/// Explicit AOT hardware feature flags declared in `passport.toml` (`[features]`).
+/// Disabled features are omitted from firmware compilation and linking entirely.
+pub(all) struct HostFeatures {
+  buttons : Bool
+  audio : Bool?
+  microphone : Bool
+  battery : Bool
+  power : Bool
+} derive(Eq, Debug)
+
+///|
+pub extend HostFeatures with Eq::{not_equal, equal}
+
+///|
+pub extend HostFeatures with @moonbitlang/core/debug.Debug::{to_repr}
+
+///|
+pub fn HostFeatures::default() -> HostFeatures {
+  { buttons: true, audio: None, microphone: false, battery: true, power: false, }
+}
+
+///|
 pub(all) struct ProjectContract {
   /// Application entry package path, relative to the module source root
   /// (the package whose moon.pkg exports the passport_* wasm symbols).
@@ -75,6 +130,8 @@ pub(all) struct ProjectContract {
   sounds : Array[SoundEntry]
   /// Project-provided external Host dependencies; may be empty.
   host_dependencies : Array[HostDependency]
+  display : DisplayConfig
+  features : HostFeatures
 } derive(Eq, Debug)
 
 ///|
@@ -297,7 +354,15 @@ pub fn parse_contract(text : String) -> ProjectContract raise {
     Some(_) => fail_cli("passport.toml: \"hostDependencies\" must be a table")
     None => ()
   }
-  { entry, device_entry, assets, sounds, host_dependencies, }
+  let display = match root.get("display") {
+    Some(raw) => parse_display(raw)
+    None => DisplayConfig::default()
+  }
+  let features = match root.get("features") {
+    Some(raw) => parse_features(raw)
+    None => HostFeatures::default()
+  }
+  { entry, device_entry, assets, sounds, host_dependencies, display, features, }
 }
 
 ///|
@@ -348,4 +413,91 @@ fn parse_asset(value : @toml.TomlValue) -> AssetEntry raise {
     )
   }
   { source, bundle_path, }
+}
+
+///|
+fn parse_display(value : @toml.TomlValue) -> DisplayConfig raise {
+  guard value is @toml.TomlTable(obj) else {
+    fail_cli("passport.toml: \"display\" must be a table")
+  }
+  for (key, _) in obj {
+    if key != "width" && key != "height" && key != "scale" && key != "mode" {
+      fail_cli("passport.toml: display field \"\{key}\" is not supported")
+    }
+  }
+  let width = match obj.get("width") {
+    Some(@toml.TomlInteger(v)) => v.to_int()
+    Some(_) => fail_cli("passport.toml: display.width must be an integer")
+    None => 240
+  }
+  let height = match obj.get("height") {
+    Some(@toml.TomlInteger(v)) => v.to_int()
+    Some(_) => fail_cli("passport.toml: display.height must be an integer")
+    None => 320
+  }
+  let scale = match obj.get("scale") {
+    Some(@toml.TomlInteger(v)) => v.to_int()
+    Some(_) => fail_cli("passport.toml: display.scale must be an integer")
+    None => 1
+  }
+  let mode = match obj.get("mode") {
+    Some(@toml.TomlString("framebuffer")) => Framebuffer
+    Some(@toml.TomlString("strip")) => Strip
+    Some(_) =>
+      fail_cli("passport.toml: display.mode must be \"framebuffer\" or \"strip\"")
+    None => Framebuffer
+  }
+  guard width > 0 && height > 0 else {
+    fail_cli("passport.toml: display width and height must be positive")
+  }
+  guard scale == 1 || scale == 2 else {
+    fail_cli("passport.toml: display.scale must be 1 or 2")
+  }
+  guard width * scale == 240 && height * scale == 320 else {
+    fail_cli(
+      "passport.toml: display width*scale must equal 240 and height*scale must equal 320",
+    )
+  }
+  { width, height, scale, mode, }
+}
+
+///|
+fn parse_bool_feature(
+  obj : Map[String, @toml.TomlValue],
+  key : String,
+  default : Bool,
+) -> Bool raise {
+  match obj.get(key) {
+    Some(@toml.TomlBoolean(v)) => v
+    Some(_) => fail_cli("passport.toml: features.\{key} must be a boolean")
+    None => default
+  }
+}
+
+///|
+fn parse_features(value : @toml.TomlValue) -> HostFeatures raise {
+  guard value is @toml.TomlTable(obj) else {
+    fail_cli("passport.toml: \"features\" must be a table")
+  }
+  for (key, _) in obj {
+    if key != "buttons" &&
+      key != "audio" &&
+      key != "microphone" &&
+      key != "battery" &&
+      key != "power" {
+      fail_cli("passport.toml: features field \"\{key}\" is not supported")
+    }
+  }
+  let audio = match obj.get("audio") {
+    Some(@toml.TomlBoolean(v)) => Some(v)
+    Some(_) => fail_cli("passport.toml: features.audio must be a boolean")
+    None => None
+  }
+  {
+    buttons: parse_bool_feature(obj, "buttons", true),
+    audio,
+    microphone: parse_bool_feature(obj, "microphone", false),
+    battery: parse_bool_feature(obj, "battery", true),
+    power: parse_bool_feature(obj, "power", false),
+  }
 }

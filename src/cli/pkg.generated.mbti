@@ -13,13 +13,13 @@ pub const DEVICE_BUNDLE_DIR : String = ".passport/folotoy-ai-passport"
 
 pub const GENERATED_ENTRY_DIR : String = "passport-generated"
 
-pub const SOUND_BANK_ENTRY_SIZE : Int = 8
+pub const SOUND_BANK_ENTRY_SIZE : Int32 = 8
 
 pub const SOUND_BANK_FILE : String = "sounds.bank"
 
-pub const SOUND_BANK_HEADER_SIZE : Int = 16
+pub const SOUND_BANK_HEADER_SIZE : Int32 = 16
 
-pub const SOUND_BANK_VERSION : Int = 1
+pub const SOUND_BANK_VERSION : Int32 = 1
 
 pub fn application_package_import(Project) -> String
 
@@ -28,6 +28,8 @@ pub fn compile_sound_metadata(Array[SoundEntry]) -> Array[SoundMetadata] raise
 pub fn compile_sounds(Array[SoundInput]) -> SoundCompilation raise
 
 pub fn device_entry_package_dir(Project, String) -> String
+
+pub fn effective_audio_enabled(ProjectContract) -> Bool
 
 pub fn entry_is_executable_package(String) -> Bool
 
@@ -55,6 +57,10 @@ pub fn moon_mod_scalar(String, String) -> String? raise
 
 pub fn parse_contract(String) -> ProjectContract raise
 
+pub fn render_device_config_header(ProjectContract) -> String
+
+pub fn render_device_host_sources_cmake(ProjectContract) -> String
+
 pub fn render_host(@hosts.HostDescriptor) -> String
 
 pub fn render_sound_mapping(Array[SoundMetadata]) -> String
@@ -74,93 +80,139 @@ pub fn source_root(Project) -> String
 pub fn under_root(String, String) -> String
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror CliError {
   Fail(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn CliError::equal(Self, Self) -> Bool
 pub fn CliError::not_equal(Self, Self) -> Bool
 pub fn CliError::to_repr(Self) -> @debug.Repr
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct AssetEntry {
   source : String
   bundle_path : String
-} derive(Eq, @debug.Debug)
+}
 pub fn AssetEntry::equal(Self, Self) -> Bool
 pub fn AssetEntry::not_equal(Self, Self) -> Bool
 pub fn AssetEntry::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct CompiledSound {
-  id : Int
+  id : Int32
   name : String
   symbol : String
   source : String
-  offset : Int
-  sample_count : Int
-} derive(Eq, @debug.Debug)
+  offset : Int32
+  sample_count : Int32
+}
 pub fn CompiledSound::equal(Self, Self) -> Bool
 pub fn CompiledSound::not_equal(Self, Self) -> Bool
 pub fn CompiledSound::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
+pub(all) struct DisplayConfig {
+  width : Int32
+  height : Int32
+  scale : Int32
+  mode : DisplayMode
+}
+pub fn DisplayConfig::default() -> Self
+pub fn DisplayConfig::equal(Self, Self) -> Bool
+pub fn DisplayConfig::not_equal(Self, Self) -> Bool
+pub fn DisplayConfig::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DisplayMode {
+  Framebuffer
+  Strip
+}
+pub fn DisplayMode::equal(Self, Self) -> Bool
+pub fn DisplayMode::not_equal(Self, Self) -> Bool
+pub fn DisplayMode::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
 pub(all) struct HostDependency {
   host_id : String
   path : String
-} derive(Eq, @debug.Debug)
+}
 pub fn HostDependency::equal(Self, Self) -> Bool
 pub fn HostDependency::not_equal(Self, Self) -> Bool
 pub fn HostDependency::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
+pub(all) struct HostFeatures {
+  buttons : Bool
+  audio : Bool?
+  microphone : Bool
+  battery : Bool
+  power : Bool
+}
+pub fn HostFeatures::default() -> Self
+pub fn HostFeatures::equal(Self, Self) -> Bool
+pub fn HostFeatures::not_equal(Self, Self) -> Bool
+pub fn HostFeatures::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Project {
   root : String
   module_name : String
   source_dir : String
   contract : ProjectContract
-} derive(Eq, @debug.Debug)
+}
 pub fn Project::equal(Self, Self) -> Bool
 pub fn Project::not_equal(Self, Self) -> Bool
 pub fn Project::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ProjectContract {
   entry : String
   device_entry : String?
   assets : Array[AssetEntry]
   sounds : Array[SoundEntry]
   host_dependencies : Array[HostDependency]
-} derive(Eq, @debug.Debug)
+  display : DisplayConfig
+  features : HostFeatures
+}
 pub fn ProjectContract::equal(Self, Self) -> Bool
 pub fn ProjectContract::not_equal(Self, Self) -> Bool
 pub fn ProjectContract::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SoundCompilation {
   sounds : Array[CompiledSound]
   bank : Bytes
-} derive(Eq, @debug.Debug)
+}
 pub fn SoundCompilation::equal(Self, Self) -> Bool
 pub fn SoundCompilation::not_equal(Self, Self) -> Bool
 pub fn SoundCompilation::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SoundEntry {
   name : String
   source : String
-} derive(Eq, @debug.Debug)
+}
 pub fn SoundEntry::equal(Self, Self) -> Bool
 pub fn SoundEntry::not_equal(Self, Self) -> Bool
 pub fn SoundEntry::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SoundInput {
   entry : SoundEntry
   pcm : Bytes
-} derive(Eq, @debug.Debug)
+}
 pub fn SoundInput::equal(Self, Self) -> Bool
 pub fn SoundInput::not_equal(Self, Self) -> Bool
 pub fn SoundInput::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct SoundMetadata {
-  id : Int
+  id : Int32
   name : String
   symbol : String
   source : String
-} derive(Eq, @debug.Debug)
+}
 pub fn SoundMetadata::equal(Self, Self) -> Bool
 pub fn SoundMetadata::not_equal(Self, Self) -> Bool
 pub fn SoundMetadata::to_repr(Self) -> @debug.Repr

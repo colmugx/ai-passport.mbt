@@ -118,6 +118,8 @@ test "managed_bsp_dir is per revision, never a moving ref" {
       assets: [],
       sounds: [],
       host_dependencies: [],
+      display: @cli.DisplayConfig::default(),
+      features: @cli.HostFeatures::default(),
     },
   }
   let dir = managed_bsp_dir(project)

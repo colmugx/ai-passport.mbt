@@ -309,6 +309,8 @@ test "expected_wasm_artifact follows the moon build layout" {
       assets: [],
       sounds: [],
       host_dependencies: [],
+      display: @cli.DisplayConfig::default(),
+      features: @cli.HostFeatures::default(),
     },
   }
   inspect(
@@ -325,6 +327,8 @@ test "expected_wasm_artifact follows the moon build layout" {
       assets: [],
       sounds: [],
       host_dependencies: [],
+      display: @cli.DisplayConfig::default(),
+      features: @cli.HostFeatures::default(),
     },
   }
   inspect(
@@ -345,6 +349,8 @@ test "generated entries live under the module source root" {
       assets: [],
       sounds: [],
       host_dependencies: [],
+      display: @cli.DisplayConfig::default(),
+      features: @cli.HostFeatures::default(),
     },
   }
   // Filesystem paths carry the source root; package paths never do, and
