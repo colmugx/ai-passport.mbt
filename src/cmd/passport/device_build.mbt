@@ -289,7 +289,7 @@ async fn connect_bsp(
       )
     None => ()
   }
-  @fs.write_file(
+  @fs.write_binary(
     "\{workspace}/upstream.cmake",
     @utf8.encode("set(FOTOLOY_BSP_ROOT \"\{repo}/components/bsp\")\n"),
   ) catch {
@@ -585,13 +585,13 @@ async fn device_build_command(sub : @argparse.Matches) -> Unit {
       // The injected capture cc is temporary state only: the saved bytes go
       // back no matter how the build ends, so the project source tree is
       // byte-identical after this command on success and failure alike.
-      let moon_pkg_original = @fs.read_file(moon_pkg_path).binary()
+      let moon_pkg_original = @fs.read_binary(moon_pkg_path)
       let injected = inject_capture_cc(
         read_text_file(moon_pkg_path),
         cc_path,
         moon_pkg_path,
       )
-      @fs.write_file(moon_pkg_path, @utf8.encode(injected)) catch {
+      @fs.write_binary(moon_pkg_path, @utf8.encode(injected)) catch {
         _ => @cli.fail_cli("cannot write \{moon_pkg_path}")
       }
       let outcome : Result[Unit, Error] = try {
@@ -600,7 +600,7 @@ async fn device_build_command(sub : @argparse.Matches) -> Unit {
       } catch {
         err => Err(err)
       }
-      @fs.write_file(moon_pkg_path, moon_pkg_original) catch {
+      @fs.write_binary(moon_pkg_path, moon_pkg_original) catch {
         _ => @cli.fail_cli("cannot restore \{moon_pkg_path}")
       }
       match outcome {

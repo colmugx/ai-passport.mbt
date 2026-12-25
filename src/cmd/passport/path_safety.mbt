@@ -59,7 +59,7 @@ async fn remove_owned_tree(
       "refusing to remove \{what} outside its owned root \{owner_path}",
     )
   }
-  @fs.rmdir(target_path, recursive=true) catch {
+  @fs.remove(target_path, recursive=true) catch {
     _ => @cli.fail_cli("cannot remove \{what} at \{target_path}")
   }
 }
