@@ -7,12 +7,13 @@
 
 ///|
 /// One file to materialize into the bundle.
+#derive(Eq, Debug)
 pub(all) struct AssetEntry {
   /// Path relative to the project root.
   source : String
   /// Destination path relative to the bundle root (`.passport/web/`).
   bundle_path : String
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.
@@ -25,12 +26,13 @@ pub extend AssetEntry with @moonbitlang/core/debug.Debug::{to_repr}
 ///|
 /// One preprocessed PCM sound resource. Playback behavior is deliberately
 /// absent: loop, volume and routing belong to each playback, not the resource.
+#derive(Eq, Debug)
 pub(all) struct SoundEntry {
   /// Stable logical name used to derive the generated MoonBit symbol.
   name : String
   /// Path to headerless PCM16 LE mono 16000 Hz data, relative to the project.
   source : String
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.
@@ -45,12 +47,13 @@ pub extend SoundEntry with @moonbitlang/core/debug.Debug::{to_repr}
 /// (for example a pinned hardware vendor checkout). The SDK never carries
 /// or publishes this code; the path is project-provided and points at a
 /// checkout the project owns (a git submodule in the reference template).
+#derive(Eq, Debug)
 pub(all) struct HostDependency {
   /// Host id this dependency is declared for (a registered Host).
   host_id : String
   /// Checkout location, relative to the project root.
   path : String
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.
@@ -61,11 +64,14 @@ pub extend HostDependency with Eq::{not_equal, equal}
 pub extend HostDependency with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
+
+///|
 /// Logical display rasterization mode declared in `passport.toml` (`[display]`).
+#derive(Eq, Debug)
 pub(all) enum DisplayMode {
   Framebuffer
   Strip
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend DisplayMode with Eq::{not_equal, equal}
@@ -75,12 +81,13 @@ pub extend DisplayMode with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
 /// AOT display geometry & scaling declared in `passport.toml` (`[display]`).
+#derive(Eq, Debug)
 pub(all) struct DisplayConfig {
-  width : Int
-  height : Int
-  scale : Int
+  width : Int32
+  height : Int32
+  scale : Int32
   mode : DisplayMode
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend DisplayConfig with Eq::{not_equal, equal}
@@ -96,13 +103,14 @@ pub fn DisplayConfig::default() -> DisplayConfig {
 ///|
 /// Explicit AOT hardware feature flags declared in `passport.toml` (`[features]`).
 /// Disabled features are omitted from firmware compilation and linking entirely.
+#derive(Eq, Debug)
 pub(all) struct HostFeatures {
   buttons : Bool
   audio : Bool?
   microphone : Bool
   battery : Bool
   power : Bool
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend HostFeatures with Eq::{not_equal, equal}
@@ -112,10 +120,17 @@ pub extend HostFeatures with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
 pub fn HostFeatures::default() -> HostFeatures {
-  { buttons: true, audio: None, microphone: false, battery: true, power: false, }
+  {
+    buttons: true,
+    audio: None,
+    microphone: false,
+    battery: true,
+    power: false,
+  }
 }
 
 ///|
+#derive(Eq, Debug)
 pub(all) struct ProjectContract {
   /// Application entry package path, relative to the module source root
   /// (the package whose moon.pkg exports the passport_* wasm symbols).
@@ -132,7 +147,7 @@ pub(all) struct ProjectContract {
   host_dependencies : Array[HostDependency]
   display : DisplayConfig
   features : HostFeatures
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.
@@ -158,6 +173,7 @@ pub fn host_dependency_path(
 
 ///|
 /// An application project: its root, its module facts, and its contract.
+#derive(Eq, Debug)
 pub(all) struct Project {
   /// Absolute project root (the directory holding moon.mod).
   root : String
@@ -167,7 +183,7 @@ pub(all) struct Project {
   /// module root, "src" for the common layout).
   source_dir : String
   contract : ProjectContract
-} derive(Eq, Debug)
+}
 
 ///|
 /// Explicitly promotes the derived `Eq` methods to regular methods.
@@ -444,7 +460,9 @@ fn parse_display(value : @toml.TomlValue) -> DisplayConfig raise {
     Some(@toml.TomlString("framebuffer")) => Framebuffer
     Some(@toml.TomlString("strip")) => Strip
     Some(_) =>
-      fail_cli("passport.toml: display.mode must be \"framebuffer\" or \"strip\"")
+      fail_cli(
+        "passport.toml: display.mode must be \"framebuffer\" or \"strip\"",
+      )
     None => Framebuffer
   }
   guard width > 0 && height > 0 else {

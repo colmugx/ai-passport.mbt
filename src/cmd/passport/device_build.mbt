@@ -151,12 +151,13 @@ fn managed_bsp_dir(project : @cli.Project) -> String {
 /// How a Host build obtains its external dependency. A contract-declared
 /// path is authoritative: a missing or drifted one is a project error to
 /// surface, never something the CLI silently replaces with a download.
+#derive(Eq, Debug)
 enum BspPlan {
   ProjectProvided(String)
   ManagedReady(String)
   MaterializeManaged(String)
   DeclaredMissing(String)
-} derive(Eq, Debug)
+}
 
 ///|
 fn plan_bsp_resolution(
