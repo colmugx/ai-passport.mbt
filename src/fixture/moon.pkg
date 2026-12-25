@@ -12,5 +12,17 @@ supported_targets = "wasm"
 pkgtype(kind: "executable")
 
 options(
-  link: { "wasm": { "heap-start-address": 262144 } },
+  link: {
+    "wasm": {
+      "exports": [
+        "passport_frame",
+        "passport_input",
+        "passport_fb_ptr",
+        "passport_fb_len",
+        "passport_frame_dirty",
+        "passport_frame_consume",
+      ],
+      "heap-start-address": 262144,
+    },
+  },
 )
