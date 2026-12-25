@@ -1088,8 +1088,38 @@ export async function createHost(options = {}) {
     onBlur: null,
   };
 
+  // Minimal WASI fd_write shim for MoonBit wasm panic/print diagnostics.
+  const wasiFdWrite = (fd, iovs, iovsLen, nwritten) => {
+    if (!state.memory) return 0;
+    const view = new DataView(state.memory.buffer);
+    const bytes = new Uint8Array(state.memory.buffer);
+    let total = 0;
+    const chunks = [];
+    for (let i = 0; i < iovsLen; i++) {
+      const ptr = view.getUint32(iovs + i * 8, true);
+      const len = view.getUint32(iovs + i * 8 + 4, true);
+      total += len;
+      if (len > 0) chunks.push(bytes.subarray(ptr, ptr + len));
+    }
+    view.setUint32(nwritten, total, true);
+    if (total > 0 && typeof TextDecoder !== "undefined") {
+      const out = new Uint8Array(total);
+      let off = 0;
+      for (const c of chunks) {
+        out.set(c, off);
+        off += c.length;
+      }
+      const text = new TextDecoder("utf-8", { fatal: false }).decode(out).replace(/\n$/, "");
+      if (text) (fd === 2 ? console.error : console.log)(`[passport-wasm] ${text}`);
+    }
+    return 0;
+  };
+
   // Host-side implementations of the internal "passport" import module.
   const imports = {
+    wasi_snapshot_preview1: {
+      fd_write: wasiFdWrite,
+    },
     passport: {
       host_battery_percent: () => state.batteryPercent,
       host_backlight_level: () => state.backlight,
