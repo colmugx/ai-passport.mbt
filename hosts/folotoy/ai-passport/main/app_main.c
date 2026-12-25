@@ -212,12 +212,12 @@ void app_main(void) {
 #if PASSPORT_FEAT_BUTTONS
                      ai_passport_button_dropped_events(),
 #else
-                     0u,
+                     (uint32_t)0,
 #endif
 #if PASSPORT_FEAT_MIC
                      ai_passport_mic_dropped_samples(),
 #else
-                     0,
+                     (int32_t)0,
 #endif
                      total_update_us / (int64_t)frames,
                      total_draw_us / (int64_t)frames,

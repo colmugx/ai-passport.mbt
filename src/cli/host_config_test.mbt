@@ -56,6 +56,8 @@ test "parse_contract parses sprite-first 120x160 strip display and explicit feat
   assert_true(header.contains("#define PASSPORT_DISPLAY_STRIP_MODE 1"))
 
   let cmake = @cli.render_device_host_sources_cmake(c)
+  assert_true(cmake.contains("\"feature_stubs.c\""))
+  assert_true(cmake.contains("esp_driver_i2c"))
   assert_true(cmake.contains("\"sound_player.c\""))
   assert_false(cmake.contains("microphone_bridge.c"))
   assert_false(cmake.contains("battery_bridge.c"))

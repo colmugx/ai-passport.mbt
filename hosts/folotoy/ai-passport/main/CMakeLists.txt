@@ -53,6 +53,7 @@ else()
         "button_bridge.c"
         "clock_bridge.c"
         "display_bridge.c"
+        "feature_stubs.c"
         "microphone_bridge.c"
         "power_bridge.c"
         "sound_player.c"
