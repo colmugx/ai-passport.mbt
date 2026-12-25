@@ -21,6 +21,7 @@ extern const uint8_t sounds_bank_end[] __asm__("_binary_sounds_bank_end");
 #define APSB_ENTRY_BYTES 8u
 #define SOUND_PLAYBACK_SLOTS 4
 #define SOUND_CHUNK_SAMPLES 512
+#define SOUND_DRAIN_FRAMES 2
 #define SOUND_TASK_STACK 4096
 #define SOUND_TASK_PRIORITY (tskIDLE_PRIORITY + 4)
 #define SOUND_IDLE_DELAY_MS 10
@@ -223,7 +224,7 @@ static void commit_mixed(const mixed_playback_t mixed[SOUND_PLAYBACK_SLOTS], int
     xSemaphoreTake(s_lock, portMAX_DELAY);
     for (int i = 0; i < count; ++i) {
         playback_slot_t *slot = &s_slots[mixed[i].slot_index];
-        if (slot->state == SLOT_FREE || slot->handle != mixed[i].handle ||
+        if (slot->state != SLOT_PLAYING || slot->handle != mixed[i].handle ||
             slot->cursor != mixed[i].cursor) {
             continue;
         }
@@ -241,6 +242,7 @@ static void sound_task(void *arg) {
     int16_t output[SOUND_CHUNK_SAMPLES];
     mixed_playback_t mixed[SOUND_PLAYBACK_SLOTS];
     TickType_t last_error_log = 0;
+    int drain_remaining = 0;
     for (;;) {
         xSemaphoreTake(s_io_lock, portMAX_DELAY);
         if (s_suspended) {
@@ -251,10 +253,18 @@ static void sound_task(void *arg) {
         apply_desired_output();
         const int count = collect_and_mix(output, mixed);
         if (count == 0) {
+            if (drain_remaining > 0) {
+                memset(output, 0, sizeof(output));
+                (void)bsp_audio_write(output, sizeof(output));
+                --drain_remaining;
+                xSemaphoreGive(s_io_lock);
+                continue;
+            }
             xSemaphoreGive(s_io_lock);
             vTaskDelay(pdMS_TO_TICKS(SOUND_IDLE_DELAY_MS));
             continue;
         }
+        drain_remaining = SOUND_DRAIN_FRAMES;
         const esp_err_t err = bsp_audio_write(output, sizeof(output));
         if (err == ESP_OK) {
             commit_mixed(mixed, count);
@@ -482,4 +492,8 @@ int64_t ai_passport_sound_position_us(int32_t handle) {
     }
     if (locked) xSemaphoreGive(s_lock);
     return position;
+}
+
+bool ai_passport_sound_is_started(void) {
+    return atomic_load(&s_started);
 }

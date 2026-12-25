@@ -1,4 +1,5 @@
 #include "power_bridge.h"
+#include "passport_config.h"
 
 #include <stdbool.h>
 #include <stdatomic.h>
@@ -67,9 +68,9 @@ int ai_passport_power_poll_and_sleep(void) {
                                      POWER_RELEASE_TIMEOUT_MS * 1000LL;
     while (button_active()) {
         if (esp_timer_get_time() >= release_deadline) {
-            ESP_LOGE(TAG, "button remained held for %d ms before sleep",
+            ESP_LOGW(TAG, "button remained held for %d ms; sleep request canceled",
                      POWER_RELEASE_TIMEOUT_MS);
-            abort();
+            return 0;
         }
         vTaskDelay(pdMS_TO_TICKS(POWER_BUTTON_POLL_MS));
     }
@@ -77,15 +78,27 @@ int ai_passport_power_poll_and_sleep(void) {
     // Both I2S directions must be idle before the BSP suspends the codec.
     // capture_stop itself must never block the application frame task; only
     // this power transition waits, and even here the wait is bounded.
+#if PASSPORT_FEAT_MIC
     ai_passport_mic_stop();
     if (!ai_passport_mic_wait_idle(250)) {
         ESP_LOGE(TAG, "microphone RX remained active; sleep request canceled");
         return 0;
     }
-    ai_passport_sound_player_suspend();
+#endif
+    bool audio_was_active = false;
+#if PASSPORT_FEAT_AUDIO
+    audio_was_active = ai_passport_sound_is_started();
+    if (audio_was_active) {
+        ai_passport_sound_player_suspend();
+    }
+#endif
     const int32_t light_level = ai_passport_display_backlight_level();
     ai_passport_display_set_backlight(0);
-    ESP_ERROR_CHECK(bsp_audio_sleep());
+#if PASSPORT_FEAT_AUDIO || PASSPORT_FEAT_MIC
+    if (audio_was_active) {
+        ESP_ERROR_CHECK(bsp_audio_sleep());
+    }
+#endif
     const int64_t started_us = esp_timer_get_time();
     const int64_t deadline_us = duration_ms < 0 ? INT64_MAX :
                                 started_us + (int64_t)duration_ms * 1000;
@@ -118,8 +131,16 @@ int ai_passport_power_poll_and_sleep(void) {
     }
 
     ESP_ERROR_CHECK(esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER));
-    ESP_ERROR_CHECK(bsp_audio_wake());
-    ai_passport_sound_player_resume();
+#if PASSPORT_FEAT_AUDIO || PASSPORT_FEAT_MIC
+    if (audio_was_active) {
+        ESP_ERROR_CHECK(bsp_audio_wake());
+    }
+#endif
+#if PASSPORT_FEAT_AUDIO
+    if (audio_was_active) {
+        ai_passport_sound_player_resume();
+    }
+#endif
     ai_passport_display_set_backlight(light_level);
     atomic_store(&s_wake_reason, reason);
     ESP_LOGI(TAG, "light sleep complete cause=%d elapsed_ms=%lld", reason,
