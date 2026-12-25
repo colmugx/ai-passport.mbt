@@ -5,8 +5,8 @@
 /// - bits 3..5: `just_pressed`
 /// - bits 6..8: `just_released`
 #derive(Debug)
-pub struct InputState {
-  priv mut bits : Int32
+struct InputState {
+  mut bits : Int32
 }
 
 ///|

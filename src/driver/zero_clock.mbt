@@ -14,8 +14,8 @@
 ///   inspect(clock.monotonic_ms(), content="0")
 /// }
 /// ```
-pub struct ZeroClock {
-  priv _unit : Unit
+struct ZeroClock {
+  _unit : Unit
 }
 
 ///|

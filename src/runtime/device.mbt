@@ -5,11 +5,11 @@
 /// these; every device detail (display sink, clock, battery, button decode,
 /// audio mirror, presentation calibration) lives here, never in the
 /// application.
-pub struct DeviceRuntime {
-  priv app : &@application.Application
-  priv sink : @hostabi.DeviceDisplaySink
-  priv audio : @hostabi.DeviceAudioMirror
-  priv mut frame : @graphics.FrameView?
+struct DeviceRuntime {
+  app : &@application.Application
+  sink : @hostabi.DeviceDisplaySink
+  audio : @hostabi.DeviceAudioMirror
+  mut frame : @graphics.FrameView?
 }
 
 ///|

@@ -4,8 +4,8 @@
 /// The handle is deliberately opaque. Playing the same `Sound` twice creates
 /// two independent `Playback` values; control and position operations always
 /// target one playback, never the resource as a whole.
-pub struct Playback {
-  priv handle : Int32
+struct Playback {
+  handle : Int32
 }
 
 ///|

@@ -1,10 +1,10 @@
 ///|
-pub struct DisplayRuntime {
-  priv width : Int32
-  priv height : Int32
-  priv monochrome : Bool
-  priv backlight_level : () -> Int32
-  priv set_backlight : (Int32) -> Unit
+struct DisplayRuntime {
+  width : Int32
+  height : Int32
+  monochrome : Bool
+  backlight_level : () -> Int32
+  set_backlight : (Int32) -> Unit
 }
 
 ///|

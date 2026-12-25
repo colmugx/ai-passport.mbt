@@ -111,7 +111,7 @@ fn sound_symbol(name : String) -> String raise {
   guard name != "" else {
     fail_cli("passport.toml: sound name must not be empty")
   }
-  let symbol = StringBuilder(size_hint=name.length())
+  let symbol = StringBuilder(capacity=name.length())
   let ends_at_segment_start = name.fold(init=true, fn(segment_start, ch) raise {
     if ch == '_' {
       guard !segment_start else {
@@ -163,7 +163,7 @@ fn SoundMetadataCompiler::add(
   self : SoundMetadataCompiler,
   entry : SoundEntry,
 ) -> SoundMetadata raise {
-  guard self.names.add_and_check(entry.name) else {
+  guard self.names.insert_and_check(entry.name) else {
     fail_cli("duplicate sound name \"\{entry.name}\"")
   }
   guard entry.source.has_suffix(".pcm") else {
@@ -172,7 +172,7 @@ fn SoundMetadataCompiler::add(
     )
   }
   let symbol = sound_symbol(entry.name)
-  guard self.symbols.add_and_check(symbol) else {
+  guard self.symbols.insert_and_check(symbol) else {
     fail_cli(
       "sound names collide after MoonBit symbol generation: \"\{symbol}\"",
     )
@@ -238,7 +238,7 @@ pub fn compile_sounds(inputs : Array[SoundInput]) -> SoundCompilation raise {
     offset.to_int()
   }
 
-  let out = @buffer.Buffer(size_hint=total_size)
+  let out = @buffer.Buffer(capacity=total_size)
   out.write_byte(0x41)
   out.write_byte(0x50)
   out.write_byte(0x53)
@@ -252,7 +252,7 @@ pub fn compile_sounds(inputs : Array[SoundInput]) -> SoundCompilation raise {
     out.write_int_le(sound.offset)
     out.write_int_le(sound.sample_count)
   })
-  inputs.each(fn(input) { out.write_bytes(input.pcm) })
+  inputs.each(fn(input) { out.write_bytesview(input.pcm) })
   let bank = out.to_bytes()
   guard bank.length() == total_size else {
     fail_cli("internal sound bank size mismatch")

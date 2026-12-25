@@ -1,7 +1,7 @@
 ///|
-pub struct PowerRuntime {
-  priv request : (Int32) -> Int32
-  priv wake_reason : () -> Int32
+struct PowerRuntime {
+  request : (Int32) -> Int32
+  wake_reason : () -> Int32
 }
 
 ///|

@@ -1,12 +1,12 @@
 ///|
 /// Primitive full-duplex capture operations supplied by the active Host.
 /// Status codes are stable inside the co-versioned SDK/Host release only.
-pub struct CaptureRuntime {
-  priv start : () -> Int32
-  priv status : () -> Int32
-  priv stop : () -> Unit
-  priv read : (FixedArray[Int32]) -> Int32
-  priv dropped : () -> Int32
+struct CaptureRuntime {
+  start : () -> Int32
+  status : () -> Int32
+  stop : () -> Unit
+  read : (FixedArray[Int32]) -> Int32
+  dropped : () -> Int32
 }
 
 ///|

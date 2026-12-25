@@ -26,13 +26,9 @@ pub fn device_update() -> Unit
 // Errors
 
 // Types and methods
-pub struct DeviceRuntime {
-  // private fields
-}
+type DeviceRuntime
 
-pub struct WebRuntime {
-  // private fields
-}
+type WebRuntime
 pub fn WebRuntime::frame(Self, Int64) -> Unit
 pub fn WebRuntime::frame_consume(Self) -> Unit
 pub fn WebRuntime::frame_dirty(Self) -> Int32

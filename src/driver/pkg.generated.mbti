@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct SinkProbe {
-  // private fields
-}
+type SinkProbe
 pub fn SinkProbe::calls(Self) -> Int32
 pub fn SinkProbe::last_height(Self) -> Int32
 pub fn SinkProbe::last_width(Self) -> Int32
@@ -20,9 +18,7 @@ pub fn SinkProbe::new() -> Self
 pub fn SinkProbe::present(Self, frame~ : @graphics.FrameView) -> Unit
 pub impl DisplaySink for SinkProbe
 
-pub struct ZeroClock {
-  // private fields
-}
+type ZeroClock
 pub fn ZeroClock::monotonic_ms(Self) -> Int32
 pub fn ZeroClock::new() -> Self
 pub fn ZeroClock::sleep_ms(Self, ms~ : Int32) -> Unit

@@ -6,9 +6,7 @@ package "colmugx/ai-passport/battery"
 // Errors
 
 // Types and methods
-pub struct Battery {
-  // private fields
-}
+type Battery
 pub fn Battery::fixture(percent~ : Int32) -> Self
 pub fn Battery::millivolts(Self) -> Int32?
 pub fn Battery::new(source~ : &BatterySource) -> Self

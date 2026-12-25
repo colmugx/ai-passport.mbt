@@ -2,12 +2,12 @@
 /// Primitive operations supplied by one Host sound runtime. This package is
 /// an SDK implementation boundary: application packages use `@audio`, never
 /// this type.
-pub struct SoundRuntime {
-  priv play_sound : (UInt32, Bool) -> Int32?
-  priv pause_playback : (Int32) -> Unit
-  priv resume_playback : (Int32) -> Unit
-  priv stop_playback : (Int32) -> Unit
-  priv playback_position_us : (Int32) -> Int64?
+struct SoundRuntime {
+  play_sound : (UInt32, Bool) -> Int32?
+  pause_playback : (Int32) -> Unit
+  resume_playback : (Int32) -> Unit
+  stop_playback : (Int32) -> Unit
+  playback_position_us : (Int32) -> Int64?
 }
 
 ///|

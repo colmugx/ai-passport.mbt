@@ -44,9 +44,7 @@ pub fn CaptureStatus::equal(Self, Self) -> Bool
 pub fn CaptureStatus::not_equal(Self, Self) -> Bool
 pub fn CaptureStatus::to_repr(Self) -> @debug.Repr
 
-pub struct Playback {
-  // private fields
-}
+type Playback
 
 // Type aliases
 

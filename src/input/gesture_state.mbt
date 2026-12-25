@@ -29,11 +29,11 @@ fn GestureKey::new() -> GestureKey {
 ///|
 /// Per-button gesture recognition. Distinct buttons are independent, so two
 /// simultaneous Web keys cannot cancel or combine each other's actions.
-pub struct GestureState {
-  priv up : GestureKey
-  priv down : GestureKey
-  priv ok : GestureKey
-  priv mut last_now_us : Int64
+struct GestureState {
+  up : GestureKey
+  down : GestureKey
+  ok : GestureKey
+  mut last_now_us : Int64
 }
 
 ///|

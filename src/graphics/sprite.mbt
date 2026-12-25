@@ -184,13 +184,13 @@ pub fn Canvas::sprite(
 ///|
 /// Flash-friendly indexed scenery layer with a pre-baked RGB565 palette and
 /// immutable `Bytes` pixel indices (stored in `.rodata` Flash on ESP32, 0 RAM).
-pub struct IndexedLayer {
-  priv width : Int32
-  priv height : Int32
-  priv scale : Int32
-  priv palette : FixedArray[UInt16]
-  priv indices : Bytes
-  priv transparent_index : Int32
+struct IndexedLayer {
+  width : Int32
+  height : Int32
+  scale : Int32
+  palette : FixedArray[UInt16]
+  indices : Bytes
+  transparent_index : Int32
 }
 
 ///|

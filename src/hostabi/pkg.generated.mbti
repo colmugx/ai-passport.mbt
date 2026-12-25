@@ -71,16 +71,12 @@ pub struct DeviceAudioMirror {
 pub fn DeviceAudioMirror::DeviceAudioMirror(initial_volume~ : Int32, initial_muted~ : Bool) -> Self
 pub fn DeviceAudioMirror::sync(Self, Int32, muted~ : Bool) -> Unit
 
-pub struct DeviceDisplaySink {
-  // private fields
-}
+type DeviceDisplaySink
 pub fn DeviceDisplaySink::new() -> Self
 pub fn DeviceDisplaySink::present(Self, frame~ : @graphics.FrameView) -> Unit
 pub impl @driver.DisplaySink for DeviceDisplaySink
 
-pub struct HostBridge {
-  // private fields
-}
+type HostBridge
 pub fn HostBridge::advance(Self, Int64) -> Unit
 pub fn HostBridge::consume(Self) -> Unit
 pub fn HostBridge::frame_dirty(Self) -> Bool

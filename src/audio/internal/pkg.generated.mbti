@@ -29,14 +29,10 @@ pub fn stop(Int32) -> Unit
 // Errors
 
 // Types and methods
-pub struct CaptureRuntime {
-  // private fields
-}
+type CaptureRuntime
 pub fn CaptureRuntime::new(start~ : () -> Int32, status~ : () -> Int32, stop~ : () -> Unit, read~ : (FixedArray[Int32]) -> Int32, dropped~ : () -> Int32) -> Self
 
-pub struct SoundRuntime {
-  // private fields
-}
+type SoundRuntime
 pub fn SoundRuntime::new(play_sound~ : (UInt32, Bool) -> Int32?, pause_playback~ : (Int32) -> Unit, resume_playback~ : (Int32) -> Unit, stop_playback~ : (Int32) -> Unit, playback_position_us~ : (Int32) -> Int64?) -> Self
 
 // Type aliases

@@ -2,8 +2,8 @@
 /// Native-target-gated display adapter for physical Hosts: presents a finished
 /// logical frame (240x320 1x or 120x160 2x) to the C display bridge in one
 /// zero-copy `#borrow` FFI call, allocating zero scratch buffers.
-pub struct DeviceDisplaySink {
-  priv _unit : Unit
+struct DeviceDisplaySink {
+  _unit : Unit
 }
 
 ///|

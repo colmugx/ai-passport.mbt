@@ -4,17 +4,17 @@
 /// entry constructs this and re-exports the `passport_*` functions; every
 /// platform detail (bridge, clock, battery, input decode, audio mirroring)
 /// lives here, never in the application.
-pub struct WebRuntime {
-  priv app : &@application.Application
-  priv bridge : @hostabi.HostBridge
-  priv battery : @battery.Battery
-  priv gestures : @input.GestureState
-  priv pending_input : Array[(@input.Button, Bool)]
-  priv set_volume : (Int32) -> Unit
-  priv set_muted : (Bool) -> Unit
+struct WebRuntime {
+  app : &@application.Application
+  bridge : @hostabi.HostBridge
+  battery : @battery.Battery
+  gestures : @input.GestureState
+  pending_input : Array[(@input.Button, Bool)]
+  set_volume : (Int32) -> Unit
+  set_muted : (Bool) -> Unit
   // Host-applied volume/mute mirrors; only deltas cross the imports.
-  priv mut applied_volume : Int32?
-  priv mut applied_muted : Bool?
+  mut applied_volume : Int32?
+  mut applied_muted : Bool?
 }
 
 ///|

@@ -26,12 +26,12 @@
 /// `passport_frame(now_us)` argument and only ever moves the stored time
 /// forward, so `Clock::monotonic_ms` never rewinds even if the host hands an
 /// equal or earlier timestamp.
-pub struct HostBridge {
-  priv store_u16 : (Int32, Int32) -> Unit
-  priv battery_percent : () -> Int32
-  priv scratch_row : FixedArray[Int32]
-  priv mut dirty : Bool
-  priv mut now_us : Int64
+struct HostBridge {
+  store_u16 : (Int32, Int32) -> Unit
+  battery_percent : () -> Int32
+  scratch_row : FixedArray[Int32]
+  mut dirty : Bool
+  mut now_us : Int64
 }
 
 ///|

@@ -24,9 +24,7 @@ pub fn text_width(text~ : String) -> Int32
 // Errors
 
 // Types and methods
-pub struct Canvas {
-  // private fields
-}
+type Canvas
 pub fn Canvas::blit_indexed_layer(Self, layer~ : IndexedLayer, scroll_x~ : Int32) -> Unit
 pub fn Canvas::clear(Self, color~ : @core.Color) -> Unit
 pub fn Canvas::fill_rect(Self, x~ : Int32, y~ : Int32, w~ : Int32, h~ : Int32, color~ : @core.Color) -> Unit
@@ -53,17 +51,13 @@ pub fn DisplayInfo::equal(Self, Self) -> Bool
 pub fn DisplayInfo::not_equal(Self, Self) -> Bool
 pub fn DisplayInfo::to_repr(Self) -> @debug.Repr
 
-pub struct FrameView {
-  // private fields
-}
+type FrameView
 pub fn FrameView::copy_rgb565_row(Self, y~ : Int32, out~ : FixedArray[Int32]) -> Int32
 pub fn FrameView::height(Self) -> Int32
 pub fn FrameView::present_borrowed(Self, (FixedArray[UInt16], Int32, Int32) -> Unit) -> Unit
 pub fn FrameView::width(Self) -> Int32
 
-pub struct IndexedLayer {
-  // private fields
-}
+type IndexedLayer
 pub fn IndexedLayer::new(width~ : Int32, height~ : Int32, scale? : Int32, palette~ : Array[@core.Color], indices~ : Bytes, transparent_index? : Int32) -> Self
 
 pub(all) struct SpriteSheet {

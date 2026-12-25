@@ -14,10 +14,10 @@
 ///   debug_inspect(battery.percent(), content="Some(82)")
 /// }
 /// ```
-pub struct Battery {
-  priv source : &BatterySource
-  priv mut percent : Int32?
-  priv mut millivolts : Int32?
+struct Battery {
+  source : &BatterySource
+  mut percent : Int32?
+  mut millivolts : Int32?
 }
 
 ///|

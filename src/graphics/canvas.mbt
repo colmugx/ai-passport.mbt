@@ -8,10 +8,10 @@
 ///
 /// All drawing primitives are clip-safe: coordinates outside the canvas are
 /// silently ignored instead of panicking.
-pub struct Canvas {
-  priv width : Int32
-  priv height : Int32
-  priv pixels : FixedArray[UInt16]
+struct Canvas {
+  width : Int32
+  height : Int32
+  pixels : FixedArray[UInt16]
 }
 
 ///|

@@ -18,10 +18,10 @@
 ///   inspect(probe.last_height(), content="80")
 /// }
 /// ```
-pub struct SinkProbe {
-  priv mut calls : Int32
-  priv mut last_width : Int32
-  priv mut last_height : Int32
+struct SinkProbe {
+  mut calls : Int32
+  mut last_width : Int32
+  mut last_height : Int32
 }
 
 ///|

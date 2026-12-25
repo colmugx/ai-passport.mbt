@@ -16,10 +16,10 @@
 /// synchronously inside `present` — copy rows out with `copy_rgb565_row` or
 /// push them straight to the panel — and never retain the view. No
 /// full-frame snapshot is taken per present.
-pub struct FrameView {
-  priv width : Int32
-  priv height : Int32
-  priv pixels : FixedArray[UInt16]
+struct FrameView {
+  width : Int32
+  height : Int32
+  pixels : FixedArray[UInt16]
 }
 
 ///|
