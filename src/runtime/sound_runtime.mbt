@@ -3,11 +3,11 @@
 /// and device supply different ABI functions but use this exact boundary.
 #warnings("-unused_value")
 fn install_sound_runtime(
-  play_sound~ : (UInt, Bool) -> Int?,
-  pause_playback~ : (Int) -> Unit,
-  resume_playback~ : (Int) -> Unit,
-  stop_playback~ : (Int) -> Unit,
-  playback_position_us~ : (Int) -> Int64?,
+  play_sound~ : (UInt32, Bool) -> Int32?,
+  pause_playback~ : (Int32) -> Unit,
+  resume_playback~ : (Int32) -> Unit,
+  stop_playback~ : (Int32) -> Unit,
+  playback_position_us~ : (Int32) -> Int64?,
 ) -> Unit {
   @sound_host.install(
     play_sound~,

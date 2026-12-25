@@ -137,7 +137,7 @@ let device_capture_runtime_slot : DeviceCaptureRuntimeSlot = {
 ///|
 /// The value C expects from `ai_passport_mbt_probe` to prove MoonBit code
 /// is linked and running.
-pub const DEVICE_PROBE : Int = 0xA17E
+pub const DEVICE_PROBE : Int32 = 0xA17E
 
 ///|
 /// FoloToy hardware presentation calibration: the device clock leads the
@@ -225,7 +225,7 @@ pub fn device_present() -> Unit {
 /// `ai_passport_mbt_input_event`: one recognized physical event from the C
 /// button bridge. Press also preserves the legacy one-frame press pulse;
 /// click, double click, and long press are delivered to the event callback.
-pub fn device_input_event(code : Int, kind : Int) -> Unit {
+pub fn device_input_event(code : Int32, kind : Int32) -> Unit {
   guard @hostabi.device_button(code) is Some(button) else {
     abort("device input received an unknown button code: \{code}")
   }
@@ -249,7 +249,7 @@ pub fn device_input_event(code : Int, kind : Int) -> Unit {
 /// C after the sound runtime starts muted. An application with no desired
 /// audio output gets silence — volume 0, muted — never an invented default
 /// volume. Live output changes after startup cross through DeviceAudioMirror.
-pub fn device_audio_volume() -> Int {
+pub fn device_audio_volume() -> Int32 {
   match require_runtime().app.audio_output() {
     Some(output) => output.volume
     None => 0
@@ -257,7 +257,7 @@ pub fn device_audio_volume() -> Int {
 }
 
 ///|
-pub fn device_audio_muted() -> Int {
+pub fn device_audio_muted() -> Int32 {
   match require_runtime().app.audio_output() {
     Some(output) => if output.muted { 1 } else { 0 }
     None => 1

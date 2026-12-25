@@ -7,7 +7,7 @@ struct FakeApp {
   updates : Array[@application.FrameContext]
   buttons : Array[@input.Button]
   events : Array[(@input.Button, @input.ButtonEvent)]
-  mut battery_seen : Int?
+  mut battery_seen : Int32?
   mut output : @application.AudioOutput?
   canvas : @graphics.Canvas
 }
@@ -53,7 +53,7 @@ impl @application.Application for FakeApp with fn button_event(
 ///|
 impl @application.Application for FakeApp with fn render(
   self,
-  battery_percent : Int?,
+  battery_percent : Int32?,
 ) -> @graphics.FrameView {
   self.battery_seen = battery_percent
   self.canvas.frame_view()
@@ -66,20 +66,20 @@ impl @application.Application for FakeApp with fn audio_output(self) -> @applica
 
 ///|
 struct HostCalls {
-  volumes : Array[Int]
+  volumes : Array[Int32]
   muted : Array[Bool]
-  pixels : Array[Int]
+  pixels : Array[Int32]
 }
 
 ///|
 fn make_bridge(
   app~ : FakeApp,
   calls~ : HostCalls,
-  battery~ : Int,
+  battery~ : Int32,
 ) -> @hostabi.HostBridge {
   let _ = app
   @hostabi.HostBridge::new(
-    store_u16=fn(_addr : Int, value : Int) { calls.pixels.push(value) },
+    store_u16=fn(_addr : Int32, value : Int32) { calls.pixels.push(value) },
     battery_percent=fn() { battery },
   )
 }
@@ -88,12 +88,12 @@ fn make_bridge(
 fn make_runtime(
   app~ : FakeApp,
   calls~ : HostCalls,
-  battery? : Int = 55,
+  battery~ : Int32 = 55,
 ) -> @runtime.WebRuntime {
   @runtime.WebRuntime::new(
     app~,
     bridge=make_bridge(app~, calls~, battery~),
-    set_volume=fn(volume : Int) { calls.volumes.push(volume) },
+    set_volume=fn(volume : Int32) { calls.volumes.push(volume) },
     set_muted=fn(muted : Bool) { calls.muted.push(muted) },
   )
 }
