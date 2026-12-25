@@ -10,10 +10,10 @@ pub struct WebRuntime {
   priv battery : @battery.Battery
   priv gestures : @input.GestureState
   priv pending_input : Array[(@input.Button, Bool)]
-  priv set_volume : (Int) -> Unit
+  priv set_volume : (Int32) -> Unit
   priv set_muted : (Bool) -> Unit
   // Host-applied volume/mute mirrors; only deltas cross the imports.
-  priv mut applied_volume : Int?
+  priv mut applied_volume : Int32?
   priv mut applied_muted : Bool?
 }
 
@@ -24,7 +24,7 @@ pub struct WebRuntime {
 pub fn WebRuntime::new(
   app~ : &@application.Application,
   bridge~ : @hostabi.HostBridge,
-  set_volume~ : (Int) -> Unit,
+  set_volume~ : (Int32) -> Unit,
   set_muted~ : (Bool) -> Unit,
 ) -> WebRuntime {
   let source : &@battery.BatterySource = bridge
@@ -121,7 +121,11 @@ pub fn WebRuntime::frame(self : WebRuntime, now_us : Int64) -> Unit {
 /// Wire button delivery (the `passport_input` export): `code` is 0=Up,
 /// 1=Down, 2=Ok; `pressed` is 1/0. Valid edges are queued in delivery order
 /// and processed before the next frame update. Unknown codes are ignored.
-pub fn WebRuntime::input(self : WebRuntime, code : Int, pressed : Int) -> Unit {
+pub fn WebRuntime::input(
+  self : WebRuntime,
+  code : Int32,
+  pressed : Int32,
+) -> Unit {
   match @hostabi.to_button(code) {
     Some(button) => self.pending_input.push((button, pressed != 0))
     None => ()
@@ -131,7 +135,7 @@ pub fn WebRuntime::input(self : WebRuntime, code : Int, pressed : Int) -> Unit {
 ///|
 /// Whether a frame was presented since the last consume, as the wasm
 /// boundary integers 1/0 (the `passport_frame_dirty` export).
-pub fn WebRuntime::frame_dirty(self : WebRuntime) -> Int {
+pub fn WebRuntime::frame_dirty(self : WebRuntime) -> Int32 {
   if self.bridge.frame_dirty() {
     1
   } else {

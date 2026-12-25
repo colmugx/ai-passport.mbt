@@ -7,17 +7,17 @@ import {
 }
 
 // Values
-pub const DEVICE_PROBE : Int = 0xA17E
+pub const DEVICE_PROBE : Int32 = 0xA17E
 
-pub fn device_audio_muted() -> Int
+pub fn device_audio_muted() -> Int32
 
-pub fn device_audio_volume() -> Int
+pub fn device_audio_volume() -> Int32
 
 pub fn device_boot(() -> &@application.Application) -> Unit
 
 pub fn device_draw() -> Unit
 
-pub fn device_input_event(Int, Int) -> Unit
+pub fn device_input_event(Int32, Int32) -> Unit
 
 pub fn device_present() -> Unit
 
@@ -35,9 +35,9 @@ pub struct WebRuntime {
 }
 pub fn WebRuntime::frame(Self, Int64) -> Unit
 pub fn WebRuntime::frame_consume(Self) -> Unit
-pub fn WebRuntime::frame_dirty(Self) -> Int
-pub fn WebRuntime::input(Self, Int, Int) -> Unit
-pub fn WebRuntime::new(app~ : &@application.Application, bridge~ : @hostabi.HostBridge, set_volume~ : (Int) -> Unit, set_muted~ : (Bool) -> Unit) -> Self
+pub fn WebRuntime::frame_dirty(Self) -> Int32
+pub fn WebRuntime::input(Self, Int32, Int32) -> Unit
+pub fn WebRuntime::new(app~ : &@application.Application, bridge~ : @hostabi.HostBridge, set_volume~ : (Int32) -> Unit, set_muted~ : (Bool) -> Unit) -> Self
 pub fn WebRuntime::start(Self) -> Unit
 
 // Type aliases

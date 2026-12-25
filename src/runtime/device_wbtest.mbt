@@ -6,13 +6,13 @@
 extern "c" fn test_set_now_us(now_us : Int64) -> Unit = "ai_passport_test_set_now_us"
 
 ///|
-extern "c" fn test_last_output_volume() -> Int = "ai_passport_test_last_output_volume"
+extern "c" fn test_last_output_volume() -> Int32 = "ai_passport_test_last_output_volume"
 
 ///|
-extern "c" fn test_last_output_muted() -> Int = "ai_passport_test_last_output_muted"
+extern "c" fn test_last_output_muted() -> Int32 = "ai_passport_test_last_output_muted"
 
 ///|
-extern "c" fn test_output_set_calls() -> Int = "ai_passport_test_output_set_calls"
+extern "c" fn test_output_set_calls() -> Int32 = "ai_passport_test_output_set_calls"
 
 ///|
 /// The device runtime owns one global slot; white-box tests reset it
@@ -25,7 +25,7 @@ fn reset_device_slot() -> Unit {
 ///|
 struct DeviceApp {
   mut last_ctx : @application.FrameContext?
-  mut ok_edges : Int
+  mut ok_edges : Int32
   events : Array[@input.ButtonEvent]
   mut output : @application.AudioOutput?
   canvas : @graphics.Canvas
@@ -64,7 +64,7 @@ impl @application.Application for DeviceApp with fn button_event(
 ///|
 impl @application.Application for DeviceApp with fn render(
   self,
-  _battery_percent : Int?,
+  _battery_percent : Int32?,
 ) -> @graphics.FrameView {
   self.canvas.frame_view()
 }
