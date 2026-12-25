@@ -62,14 +62,18 @@ pub fn render_device_host_sources_cmake(contract : ProjectContract) -> String {
   let need_codec = audio || mic
 
   let srcs : Array[String] = [
-    "\"app_main.c\"", "\"clock_bridge.c\"", "\"display_bridge.c\"", "\"${FOTOLOY_BSP_ROOT}/src/bsp_display.c\"",
+    "\"app_main.c\"", "\"clock_bridge.c\"", "\"display_bridge.c\"", "\"feature_stubs.c\"",
+    "\"${FOTOLOY_BSP_ROOT}/src/bsp_display.c\"",
   ]
+  // bsp_display.c includes bsp_pins.h which pulls in driver/i2c_types.h from
+  // esp_driver_i2c; keeping esp_driver_i2c in REQUIRES is header-only when
+  // bsp_i2c.c is omitted (0 bytes linked).
   let reqs : Array[String] = [
     "log", "freertos", "esp_timer", "heap", "esp_lcd", "esp_driver_spi", "esp_driver_ledc",
+    "esp_driver_i2c",
   ]
   if need_i2c {
     srcs.push("\"${FOTOLOY_BSP_ROOT}/src/bsp_i2c.c\"")
-    reqs.push("esp_driver_i2c")
   }
   if battery {
     srcs.push("\"battery_bridge.c\"")

@@ -6,12 +6,18 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#if PASSPORT_FEAT_AUDIO || PASSPORT_FEAT_MIC
 #include "bsp_audio.h"
+#endif
 #include "bsp_button.h"
 #include "bsp_pins.h"
 #include "display_bridge.h"
+#if PASSPORT_FEAT_MIC
 #include "microphone_bridge.h"
+#endif
+#if PASSPORT_FEAT_AUDIO
 #include "sound_player.h"
+#endif
 #include "esp_err.h"
 #include "esp_log.h"
 #include "esp_sleep.h"
