@@ -3,19 +3,30 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#include "passport_config.h"
+#if PASSPORT_FEAT_BATTERY
 #include "battery_bridge.h"
+#endif
 #include "bsp_display.h"
+#if PASSPORT_FEAT_BUTTONS
 #include "button_bridge.h"
+#endif
 #include "display_bridge.h"
 #include "esp_err.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_timer.h"
+#if PASSPORT_FEAT_MIC
 #include "microphone_bridge.h"
+#endif
+#if PASSPORT_FEAT_POWER
 #include "power_bridge.h"
+#endif
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#if PASSPORT_FEAT_AUDIO
 #include "sound_player.h"
+#endif
 
 extern void moonbit_runtime_init(int argc, char **argv);
 extern void moonbit_init(void);
@@ -65,19 +76,26 @@ void app_main(void) {
     // Validate the flash-resident sound bank and seed a muted output state
     // without touching codec/I2S/task resources. Constructor-time play()
     // remains valid: sound_player stages those requests in static slots.
+#if PASSPORT_FEAT_AUDIO
     const esp_err_t sound_prepare_err =
         ai_passport_sound_player_prepare(0, true);
     if (sound_prepare_err != ESP_OK) {
         ESP_LOGE(TAG, "Sound bank unavailable (%s); running silent",
                  esp_err_to_name(sound_prepare_err));
     }
+#endif
 
     // Allocate the application's full-resolution Canvas before optional audio
     // transport can fragment internal RAM on this no-PSRAM ESP32-C3.
     log_heap("before_app_init");
     (void)ai_passport_mbt_app_init();
+#if PASSPORT_FEAT_AUDIO
     ai_passport_sound_set_output(
         ai_passport_mbt_audio_volume(), ai_passport_mbt_audio_muted() != 0);
+#else
+    (void)ai_passport_mbt_audio_volume();
+    (void)ai_passport_mbt_audio_muted();
+#endif
     log_heap("after_app_init");
 
     // The 240x320 RGB565 Canvas needs one 153,600-byte contiguous allocation.
@@ -90,6 +108,7 @@ void app_main(void) {
     // Only constructor-time playback forces audio transport up here. Apps that
     // never play audio keep codec, I2S, mutexes, and the playback task entirely
     // unallocated; later play() calls start them on demand.
+#if PASSPORT_FEAT_AUDIO
     const esp_err_t sound_enable_err = ai_passport_sound_player_enable();
     if (sound_enable_err != ESP_OK) {
         ESP_LOGE(TAG, "Sound transport unavailable (%s); running silent",
@@ -97,19 +116,24 @@ void app_main(void) {
     }
     log_heap(sound_enable_err == ESP_OK ? "after_audio_enable"
                                         : "after_audio_enable_failed");
+#endif
 
     // Battery never blocks the frame loop: the bridge task does the
     // possibly-slow first CW2017 SOC computation and then polls at 1 Hz.
+#if PASSPORT_FEAT_BATTERY
     ai_passport_battery_bridge_init();
+#endif
 
     // Physical buttons last: the bridge enqueues UP/DOWN/OK event codes onto
     // its own bounded queue, so buttons may also come up when
     // sound failed (the App's semantics still run; the output setter then
     // reaches no codec). A button failure only disables the controls; the
     // application and sound keep running.
+#if PASSPORT_FEAT_BUTTONS
     if (ai_passport_button_bridge_init() != ESP_OK) {
         ESP_LOGW(TAG, "Continuing without button controls");
     }
+#endif
 
     uint64_t frames = 0;
     bool first_frame_logged = false;
@@ -126,11 +150,22 @@ void app_main(void) {
         // Frame order: one queued physical event per frame enters the App.
         // This keeps repeated press pulses separate for frame-latched apps;
         // remaining events retain BSP callback order in the queue.
+#if PASSPORT_FEAT_BUTTONS
         ai_passport_button_event_t button_event;
         if (ai_passport_button_bridge_poll(&button_event)) {
             (void)ai_passport_mbt_input_event(
                 (int32_t)button_event.button, (int32_t)button_event.kind);
         }
+#else
+        if (false) {
+            (void)ai_passport_mbt_input_event(0, 0);
+        }
+#endif
+#if PASSPORT_FEAT_BATTERY
+        if ((frames % 30u) == 0u) {
+            ai_passport_battery_bridge_poll();
+        }
+#endif
         (void)ai_passport_mbt_app_update();
         const int64_t draw_start_us = esp_timer_get_time();
         (void)ai_passport_mbt_app_draw();
@@ -138,6 +173,7 @@ void app_main(void) {
         (void)ai_passport_mbt_app_present();
         const int64_t frame_end_us = esp_timer_get_time();
 
+#if PASSPORT_FEAT_POWER
         if (ai_passport_power_poll_and_sleep()) {
             // The application sees the wake cause on its next update. Restart
             // frame pacing and statistics after the suspended interval.
@@ -151,6 +187,7 @@ void app_main(void) {
             total_frame_us = 0;
             continue;
         }
+#endif
 
         ++frames;
         total_update_us += draw_start_us - frame_start_us;
@@ -172,8 +209,16 @@ void app_main(void) {
                      " avg_present_us=%" PRId64 " avg_frame_us=%" PRId64
                      " achieved_fps_x100=%" PRId64,
                      frames, missed_deadlines,
+#if PASSPORT_FEAT_BUTTONS
                      ai_passport_button_dropped_events(),
+#else
+                     0u,
+#endif
+#if PASSPORT_FEAT_MIC
                      ai_passport_mic_dropped_samples(),
+#else
+                     0,
+#endif
                      total_update_us / (int64_t)frames,
                      total_draw_us / (int64_t)frames,
                      total_present_us / (int64_t)frames,

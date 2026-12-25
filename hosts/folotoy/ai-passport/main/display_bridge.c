@@ -290,3 +290,60 @@ void ai_passport_display_set_backlight(int32_t level) {
         ESP_LOGI(TAG, "Backlight level staged=%ld", (long)level);
     }
 }
+
+static inline uint16_t swap_rgb565(uint16_t v) {
+    return (uint16_t)((v << 8) | (v >> 8));
+}
+
+void ai_passport_display_present_rgb565(const uint16_t *pixels, int32_t width, int32_t height) {
+    if (pixels == NULL) {
+        ESP_LOGE(TAG, "Display present called with null pixel buffer");
+        abort();
+    }
+    const bool native_1x = (width == BSP_LCD_W && height == BSP_LCD_H);
+    const bool scaled_2x = (width * 2 == BSP_LCD_W && height * 2 == BSP_LCD_H);
+    if (!native_1x && !scaled_2x) {
+        ESP_LOGE(TAG, "Unsupported frame dimensions %ldx%ld", (long)width, (long)height);
+        abort();
+    }
+    ai_passport_display_begin();
+    if (native_1x) {
+        for (int y = 0; y < BSP_LCD_H; ++y) {
+            ensure_buffer_available(s_fill_buffer);
+            uint16_t *target = &s_strips[s_fill_buffer][s_pending_rows * BSP_LCD_W];
+            const uint16_t *src = &pixels[y * BSP_LCD_W];
+            const uint32_t *src32 = (const uint32_t *)src;
+            uint32_t *dst32 = (uint32_t *)target;
+            for (int x = 0; x < BSP_LCD_W / 2; ++x) {
+                const uint32_t pair = src32[x];
+                dst32[x] = ((pair & 0x00FF00FFu) << 8) | ((pair >> 8) & 0x00FF00FFu);
+            }
+            ++s_next_row;
+            ++s_pending_rows;
+            if (s_pending_rows == LOGICAL_STRIP_ROWS) {
+                submit_strip();
+            }
+        }
+    } else {
+        for (int ly = 0; ly < height; ++ly) {
+            ensure_buffer_available(s_fill_buffer);
+            uint16_t *row0 = &s_strips[s_fill_buffer][s_pending_rows * BSP_LCD_W];
+            uint16_t *row1 = row0 + BSP_LCD_W;
+            const uint16_t *src = &pixels[ly * width];
+            uint32_t *dst0 = (uint32_t *)row0;
+            uint32_t *dst1 = (uint32_t *)row1;
+            for (int lx = 0; lx < width; ++lx) {
+                const uint32_t p = (uint32_t)swap_rgb565(src[lx]);
+                const uint32_t doubled = p | (p << 16);
+                dst0[lx] = doubled;
+                dst1[lx] = doubled;
+            }
+            s_next_row += 2;
+            s_pending_rows += 2;
+            if (s_pending_rows == LOGICAL_STRIP_ROWS) {
+                submit_strip();
+            }
+        }
+    }
+    ai_passport_display_end();
+}

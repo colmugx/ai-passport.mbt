@@ -22,6 +22,7 @@ esp_err_t ai_passport_sound_player_enable(void);
 // Quiesces PCM writes before BSP codec sleep, preserving playback positions.
 void ai_passport_sound_player_suspend(void);
 void ai_passport_sound_player_resume(void);
+bool ai_passport_sound_is_started(void);
 
 // Publishes the application master-output state. The audio task applies the
 // latest coherent volume/mute pair; redundant states do not touch the codec.

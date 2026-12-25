@@ -3,6 +3,7 @@
 #include <stdatomic.h>
 #include <stdbool.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 #include "bsp_audio.h"
 #include "esp_err.h"
@@ -21,7 +22,7 @@ enum { MIC_IDLE = 1, MIC_RECORDING = 3, MIC_FAILED = 5 };
 static const char *TAG = "microphone_bridge";
 static SemaphoreHandle_t s_lock;
 static TaskHandle_t s_task;
-static int16_t s_ring[MIC_RING_SAMPLES];
+static int16_t *s_ring;
 static uint32_t s_head;
 static uint32_t s_count;
 static atomic_int s_status = ATOMIC_VAR_INIT(MIC_IDLE);
@@ -75,6 +76,14 @@ static void capture_task(void *arg) {
 
 int32_t ai_passport_mic_start(void) {
     if (atomic_load(&s_status) == MIC_RECORDING) return MIC_RECORDING;
+    if (s_ring == NULL) {
+        s_ring = (int16_t *)malloc(MIC_RING_SAMPLES * sizeof(int16_t));
+        if (s_ring == NULL) {
+            ESP_LOGE(TAG, "microphone ring buffer allocation failed");
+            atomic_store(&s_status, MIC_FAILED);
+            return MIC_FAILED;
+        }
+    }
     if (s_lock == NULL) {
         s_lock = xSemaphoreCreateMutex();
         if (s_lock == NULL) {

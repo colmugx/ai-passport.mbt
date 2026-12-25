@@ -41,10 +41,13 @@ if(NOT EXISTS "${SOUND_BANK_FILE}")
 endif()
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${SOUND_BANK_FILE}")
 
-# Upstream's component would also register bsp_display_lvgl.c and pull LVGL
-# into the firmware. Select only the five hardware transports this Host uses.
-idf_component_register(
-    SRCS
+# AOT feature-gated Host source list generated from passport.toml.
+set(HOST_SOURCES_MANIFEST "${CMAKE_CURRENT_LIST_DIR}/generated/host_sources.cmake")
+if(EXISTS "${HOST_SOURCES_MANIFEST}")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${HOST_SOURCES_MANIFEST}")
+    include("${HOST_SOURCES_MANIFEST}")
+else()
+    set(PASSPORT_HOST_SRCS
         "app_main.c"
         "battery_bridge.c"
         "button_bridge.c"
@@ -53,40 +56,43 @@ idf_component_register(
         "microphone_bridge.c"
         "power_bridge.c"
         "sound_player.c"
+        "${FOTOLOY_BSP_ROOT}/src/bsp_display.c"
+        "${FOTOLOY_BSP_ROOT}/src/bsp_i2c.c"
+        "${FOTOLOY_BSP_ROOT}/src/bsp_battery.c"
+        "${FOTOLOY_BSP_ROOT}/src/bsp_audio.c"
+        "${FOTOLOY_BSP_ROOT}/src/bsp_button.c"
+    )
+    set(PASSPORT_HOST_REQUIRES
+        log freertos esp_timer heap esp_lcd esp_driver_spi esp_driver_ledc
+        esp_driver_i2c esp_driver_i2s esp_codec_dev button esp_adc
+    )
+    set(PASSPORT_EMBED_SOUNDS_BANK ON)
+endif()
+
+idf_component_register(
+    SRCS
+        ${PASSPORT_HOST_SRCS}
         ${CAPTURED_SOURCES}
         "${MOON_RUNTIME}/runtime.c"
         "${MOON_RUNTIME}/backtrace.c"
         "${MOON_RUNTIME}/env.c"
         "${MOON_RUNTIME}/sync_io.c"
         "${MOON_RUNTIME}/utf.c"
-        "${FOTOLOY_BSP_ROOT}/src/bsp_display.c"
-        "${FOTOLOY_BSP_ROOT}/src/bsp_i2c.c"
-        "${FOTOLOY_BSP_ROOT}/src/bsp_battery.c"
-        "${FOTOLOY_BSP_ROOT}/src/bsp_audio.c"
-        "${FOTOLOY_BSP_ROOT}/src/bsp_button.c"
     INCLUDE_DIRS
         "."
         "$ENV{MOON_HOME}/include"
         "${FOTOLOY_BSP_ROOT}/include"
     REQUIRES
-        log
-        freertos
-        esp_timer
-        heap
-        esp_lcd
-        esp_driver_spi
-        esp_driver_ledc
-        esp_driver_i2c
-        esp_driver_i2s
-        esp_codec_dev
-        button
-        esp_adc
+        ${PASSPORT_HOST_REQUIRES}
 )
 
-target_add_binary_data(${COMPONENT_LIB} "${SOUND_BANK_FILE}" BINARY RENAME_TO sounds_bank)
+if(PASSPORT_EMBED_SOUNDS_BANK)
+    target_add_binary_data(${COMPONENT_LIB} "${SOUND_BANK_FILE}" BINARY RENAME_TO sounds_bank)
+endif()
 
-# Current moonc emits flat static array initializers and one mixed &&/||
-# expression. Scope the exceptions to captured MoonBit C so Host and BSP
-# sources retain ESP-IDF's complete warning policy.
+# Compile MoonBit generated C and hot display strip path at -O3 so inner
+# rasterization and DMA byte-swap loops are not throttled by -Os.
 set_source_files_properties(${CAPTURED_SOURCES} PROPERTIES
-    COMPILE_OPTIONS "-Wno-missing-braces;-Wno-error=parentheses")
+    COMPILE_OPTIONS "-O3;-fno-math-errno;-fno-trapping-math;-Wno-missing-braces;-Wno-error=parentheses")
+set_source_files_properties("display_bridge.c" PROPERTIES
+    COMPILE_OPTIONS "-O3;-fno-math-errno;-fno-trapping-math")

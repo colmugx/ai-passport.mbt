@@ -15,4 +15,5 @@ void ai_passport_battery_bridge_init(void);
 
 // Last polled state of charge: 0..100, or -1 when unavailable. Safe to call
 // from the render loop; it only reads the cache the poll task updates.
+void ai_passport_battery_bridge_poll(void);
 int32_t ai_passport_battery_soc(void);
