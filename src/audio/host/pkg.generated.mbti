@@ -2,9 +2,9 @@
 package "colmugx/ai-passport/audio/host"
 
 // Values
-pub fn install(play_sound~ : (UInt, Bool) -> Int?, pause_playback~ : (Int) -> Unit, resume_playback~ : (Int) -> Unit, stop_playback~ : (Int) -> Unit, playback_position_us~ : (Int) -> Int64?) -> Unit
+pub fn install(play_sound~ : (UInt32, Bool) -> Int32?, pause_playback~ : (Int32) -> Unit, resume_playback~ : (Int32) -> Unit, stop_playback~ : (Int32) -> Unit, playback_position_us~ : (Int32) -> Int64?) -> Unit
 
-pub fn install_capture(start~ : () -> Int, status~ : () -> Int, stop~ : () -> Unit, read~ : (FixedArray[Int]) -> Int, dropped~ : () -> Int) -> Unit
+pub fn install_capture(start~ : () -> Int32, status~ : () -> Int32, stop~ : () -> Unit, read~ : (FixedArray[Int32]) -> Int32, dropped~ : () -> Int32) -> Unit
 
 // Errors
 

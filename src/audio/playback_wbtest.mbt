@@ -1,15 +1,15 @@
 ///|
 priv struct FakeSoundRuntime {
-  mut next_handle : Int
-  capacity : Int
-  plays : Array[(UInt, Bool, Int)]
-  paused : Array[Int]
-  resumed : Array[Int]
-  stopped : Map[Int, Bool]
+  mut next_handle : Int32
+  capacity : Int32
+  plays : Array[(UInt32, Bool, Int32)]
+  paused : Array[Int32]
+  resumed : Array[Int32]
+  stopped : Map[Int32, Bool]
 }
 
 ///|
-fn FakeSoundRuntime::new(capacity : Int) -> FakeSoundRuntime {
+fn FakeSoundRuntime::new(capacity : Int32) -> FakeSoundRuntime {
   { next_handle: 1, capacity, plays: [], paused: [], resumed: [], stopped: {}, }
 }
 
@@ -18,7 +18,7 @@ fn FakeSoundRuntime::operations(
   self : FakeSoundRuntime,
 ) -> @sound_runtime.SoundRuntime {
   @sound_runtime.SoundRuntime::new(
-    play_sound=fn(sound_id : UInt, looping : Bool) {
+    play_sound=fn(sound_id : UInt32, looping : Bool) {
       if self.plays.length() >= self.capacity {
         return None
       }
@@ -47,7 +47,7 @@ enum PlaybackTestSound {
 }
 
 ///|
-impl Sound for PlaybackTestSound with fn resource_id(self : PlaybackTestSound) -> UInt {
+impl Sound for PlaybackTestSound with fn resource_id(self : PlaybackTestSound) -> UInt32 {
   match self {
     ForestWalk => 4U
     Hit => 9U

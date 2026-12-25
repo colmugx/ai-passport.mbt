@@ -16,11 +16,11 @@
 /// the impl visible outside the implementing package's main unit):
 ///
 /// ```mbt nocheck
-/// pub impl BatterySource for MySource with fn percent(self) -> Int? {
+/// pub impl BatterySource for MySource with fn percent(self) -> Int32? {
 ///   ...
 /// }
 ///
-/// pub impl BatterySource for MySource with fn millivolts(self) -> Int? {
+/// pub impl BatterySource for MySource with fn millivolts(self) -> Int32? {
 ///   ...
 /// }
 /// ```
@@ -34,8 +34,8 @@
 /// }
 /// ```
 pub(open) trait BatterySource {
-  fn percent(Self) -> Int?
-  fn millivolts(Self) -> Int?
+  fn percent(Self) -> Int32?
+  fn millivolts(Self) -> Int32?
 }
 
 ///|
@@ -46,16 +46,16 @@ pub(open) trait BatterySource {
 /// not `pub impl`): a public impl may not depend on a private type, and the
 /// fixture is never consumed outside this package.
 priv struct FixtureSource {
-  percent_value : Int
+  percent_value : Int32
 }
 
 ///|
-impl BatterySource for FixtureSource with fn percent(self) -> Int? {
+impl BatterySource for FixtureSource with fn percent(self) -> Int32? {
   Some(self.percent_value)
 }
 
 ///|
-impl BatterySource for FixtureSource with fn millivolts(self) -> Int? {
+impl BatterySource for FixtureSource with fn millivolts(self) -> Int32? {
   let _ = self
   None
 }

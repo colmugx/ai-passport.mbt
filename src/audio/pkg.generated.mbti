@@ -6,11 +6,11 @@ import {
 }
 
 // Values
-pub const CAPTURE_SAMPLE_RATE_HZ : Int = 16_000
+pub const CAPTURE_SAMPLE_RATE_HZ : Int32 = 16_000
 
-pub fn capture_dropped_samples() -> Int
+pub fn capture_dropped_samples() -> Int32
 
-pub fn capture_read(FixedArray[Int]) -> Int
+pub fn capture_read(FixedArray[Int32]) -> Int32
 
 pub fn capture_start() -> CaptureStatus
 
@@ -31,6 +31,7 @@ pub fn stop(Playback) -> Unit
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum CaptureStatus {
   Unavailable
   Idle
@@ -38,7 +39,7 @@ pub(all) enum CaptureStatus {
   Recording
   Denied
   Failed
-} derive(Eq, @debug.Debug)
+}
 pub fn CaptureStatus::equal(Self, Self) -> Bool
 pub fn CaptureStatus::not_equal(Self, Self) -> Bool
 pub fn CaptureStatus::to_repr(Self) -> @debug.Repr
@@ -51,5 +52,5 @@ pub struct Playback {
 
 // Traits
 pub(open) trait Sound {
-  fn resource_id(Self) -> UInt
+  fn resource_id(Self) -> UInt32
 }

@@ -5,7 +5,7 @@
 /// two independent `Playback` values; control and position operations always
 /// target one playback, never the resource as a whole.
 pub struct Playback {
-  priv handle : Int
+  priv handle : Int32
 }
 
 ///|
@@ -22,7 +22,7 @@ pub struct Playback {
 ///
 /// let hit2 = @audio.play(@sounds.Hit)
 /// ```
-pub fn[T : Sound] play(sound : T, looping? : Bool = false) -> Playback? {
+pub fn[T : Sound] play(sound : T, looping~ : Bool = false) -> Playback? {
   match @sound_runtime.play(sound.resource_id(), looping) {
     Some(handle) => Some({ handle, })
     None => None
