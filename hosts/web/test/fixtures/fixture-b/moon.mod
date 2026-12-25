@@ -7,5 +7,5 @@ description = "Downstream-style CLI test fixture B: a tiny application with an A
 source = "src"
 
 import {
-  "colmugx/ai-passport@0.3.1",
+  "colmugx/ai-passport@0.3.2",
 }
