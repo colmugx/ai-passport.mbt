@@ -7,5 +7,5 @@ description = "Downstream-style fixture: a valid application with no audio asset
 source = "src"
 
 import {
-  "colmugx/ai-passport@0.3.2",
+  "colmugx/ai-passport@0.3.1",
 }
