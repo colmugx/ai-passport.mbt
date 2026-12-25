@@ -1,6 +1,6 @@
 ///|
 test "present copies every logical pixel into the framebuffer region" {
-  let writes : Array[(Int, Int)] = []
+  let writes : Array[(Int32, Int32)] = []
   let bridge = @hostabi.HostBridge::new(
     store_u16=(addr, value) => writes.push((addr, value)),
     battery_percent=() => -1,
@@ -33,7 +33,7 @@ test "present copies every logical pixel into the framebuffer region" {
 
 ///|
 test "present maps canvas pixel (x, y) to byte offset (y * width + x) * 2" {
-  let writes : Array[(Int, Int)] = []
+  let writes : Array[(Int32, Int32)] = []
   let bridge = @hostabi.HostBridge::new(
     store_u16=(addr, value) => writes.push((addr, value)),
     battery_percent=() => -1,
@@ -57,7 +57,7 @@ test "present maps canvas pixel (x, y) to byte offset (y * width + x) * 2" {
 
 ///|
 test "a narrower canvas copies prefix rows at the logical stride" {
-  let writes : Array[(Int, Int)] = []
+  let writes : Array[(Int32, Int32)] = []
   let bridge = @hostabi.HostBridge::new(
     store_u16=(addr, value) => writes.push((addr, value)),
     battery_percent=() => -1,
@@ -73,7 +73,7 @@ test "a narrower canvas copies prefix rows at the logical stride" {
 
 ///|
 test "frames larger than the logical display are clipped into the region" {
-  let writes : Array[(Int, Int)] = []
+  let writes : Array[(Int32, Int32)] = []
   let bridge = @hostabi.HostBridge::new(
     store_u16=(addr, value) => writes.push((addr, value)),
     battery_percent=() => -1,
@@ -105,7 +105,7 @@ test "frames larger than the logical display are clipped into the region" {
 
 ///|
 test "repeated presents on one bridge leave the region holding the last frame exactly" {
-  let writes : Array[(Int, Int)] = []
+  let writes : Array[(Int32, Int32)] = []
   let bridge = @hostabi.HostBridge::new(
     store_u16=(addr, value) => writes.push((addr, value)),
     battery_percent=() => -1,
@@ -165,7 +165,7 @@ test "repeated presents on one bridge leave the region holding the last frame ex
   sink.present(frame=full.frame_view())
   // Replay every recorded write into a region model; the last write per
   // pixel wins, exactly like a host blitting after each frame.
-  let region : FixedArray[Int] = FixedArray::make(pixels, -1)
+  let region : FixedArray[Int32] = FixedArray::make(pixels, -1)
   for (addr, value) in writes {
     region[(addr - @hostabi.FRAMEBUFFER_PTR) / 2] = value
   }

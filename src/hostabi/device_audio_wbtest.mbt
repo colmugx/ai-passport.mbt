@@ -1,13 +1,13 @@
 ///|
 /// Host probes into the native test stub's recording of the absolute audio
 /// output facts the mirror wrote (see native_stub.c).
-extern "c" fn test_last_output_volume() -> Int = "ai_passport_test_last_output_volume"
+extern "c" fn test_last_output_volume() -> Int32 = "ai_passport_test_last_output_volume"
 
 ///|
-extern "c" fn test_last_output_muted() -> Int = "ai_passport_test_last_output_muted"
+extern "c" fn test_last_output_muted() -> Int32 = "ai_passport_test_last_output_muted"
 
 ///|
-extern "c" fn test_output_set_calls() -> Int = "ai_passport_test_output_set_calls"
+extern "c" fn test_output_set_calls() -> Int32 = "ai_passport_test_output_set_calls"
 
 ///|
 test "a fresh mirror starts silent and repeats of the seeded facts never write" {
