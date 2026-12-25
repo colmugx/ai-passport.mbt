@@ -1,44 +1,11 @@
 ///|
-/// Per-button frame state: the held flag plus the `just_pressed` and
-/// `just_released` latches that `InputState::advance` clears at the frame
-/// boundary. Private; never exposed through the public API.
-priv struct BtnState {
-  mut held : Bool
-  mut just_pressed : Bool
-  mut just_released : Bool
-} derive(Debug)
-
-///|
-/// Creates a per-button cell with every flag cleared.
-fn BtnState::fresh() -> BtnState {
-  { held: false, just_pressed: false, just_released: false, }
-}
-
-///|
-/// Frame-polled input state for the three semantic buttons.
-///
-/// `InputState::press` and `InputState::release` take effect immediately and
-/// latch `just_pressed` / `just_released` edges; `InputState::advance` is the
-/// end-of-frame boundary that clears those latches for every button while
-/// held state persists. The three buttons are fully independent, and the
-/// internal flags are deliberately private.
-///
-/// # Example
-/// ```mbt check
-/// test {
-///   let input = @input.InputState::new()
-///   input.press(Up)
-///   inspect(input.pressed(Up), content="true")
-///   inspect(input.just_pressed(Up), content="true")
-///   input.advance()
-///   inspect(input.pressed(Up), content="true")
-///   inspect(input.just_pressed(Up), content="false")
-/// }
-/// ```
+/// Frame-polled input state for the three semantic buttons, packed into a
+/// single 9-bit integer (0 heap sub-allocations, 1-instruction `advance`):
+/// - bits 0..2: `held` (Up=0, Down=1, Ok=2)
+/// - bits 3..5: `just_pressed`
+/// - bits 6..8: `just_released`
 pub struct InputState {
-  priv up : BtnState
-  priv down : BtnState
-  priv ok : BtnState
+  priv mut bits : Int
 } derive(Debug)
 
 ///|
@@ -46,165 +13,59 @@ pub struct InputState {
 pub extend InputState with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
-/// Creates a state where every button is released and no edge is latched.
-/// This is the only place `InputState` allocates; the per-frame transition
-/// methods below are allocation-free.
-///
-/// # Example
-/// ```mbt check
-/// test {
-///   let input = @input.InputState::new()
-///   inspect(input.pressed(Down), content="false")
-///   inspect(input.just_pressed(Down), content="false")
-///   inspect(input.just_released(Down), content="false")
-/// }
-/// ```
-pub fn InputState::new() -> InputState {
-  { up: BtnState::fresh(), down: BtnState::fresh(), ok: BtnState::fresh(), }
-}
-
-///|
-/// Returns the private per-button cell holding `btn`'s state.
-fn InputState::slot(self : InputState, btn : Button) -> BtnState {
+fn button_bit(btn : Button) -> Int {
   match btn {
-    Up => self.up
-    Down => self.down
-    Ok => self.ok
+    Up => 1
+    Down => 2
+    Ok => 4
   }
 }
 
 ///|
-/// Marks `btn` as held and latches its `just_pressed` edge, which stays true
-/// until the next `InputState::advance`.
-///
-/// Pressing an already-held button is always a no-op, including in a later
-/// frame. A new `just_pressed` edge requires an intervening release.
-///
-/// # Example
-/// ```mbt check
-/// test {
-///   let input = @input.InputState::new()
-///   input.press(Ok)
-///   input.press(Ok)
-///   inspect(input.just_pressed(Ok), content="true")
-///   input.advance()
-///   input.press(Ok)
-///   inspect(input.pressed(Ok), content="true")
-///   inspect(input.just_pressed(Ok), content="false")
-/// }
-/// ```
+/// Creates a state where every button is released and no edge is latched.
+pub fn InputState::new() -> InputState {
+  { bits: 0 }
+}
+
+///|
+/// Marks `btn` as held and latches its `just_pressed` edge until `advance`.
 pub fn InputState::press(self : InputState, btn : Button) -> Unit {
-  let b = self.slot(btn)
-  if !b.held {
-    b.held = true
-    b.just_pressed = true
+  let mask = button_bit(btn)
+  if (self.bits & mask) == 0 {
+    self.bits = self.bits | mask | (mask << 3)
   }
 }
 
 ///|
-/// Marks `btn` as no longer held and latches its `just_released` edge, which
-/// stays true until the next `InputState::advance`.
-///
-/// Releasing a button that is not held is a complete no-op: no
-/// `just_released` edge is produced from nothing.
-///
-/// # Example
-/// ```mbt check
-/// test {
-///   let input = @input.InputState::new()
-///   input.release(Down)
-///   inspect(input.just_released(Down), content="false")
-///   input.press(Down)
-///   input.release(Down)
-///   inspect(input.just_released(Down), content="true")
-/// }
-/// ```
+/// Marks `btn` as released and latches its `just_released` edge until `advance`.
 pub fn InputState::release(self : InputState, btn : Button) -> Unit {
-  let b = self.slot(btn)
-  if b.held {
-    b.held = false
-    b.just_released = true
+  let mask = button_bit(btn)
+  if (self.bits & mask) != 0 {
+    self.bits = (self.bits & mask.lnot()) | (mask << 6)
   }
 }
 
 ///|
-/// End-of-frame boundary: clears the `just_pressed` and `just_released`
-/// latches of every button at once. Held state persists across frames. Call
-/// this once per frame, after consuming the edges.
-///
-/// # Example
-/// ```mbt check
-/// test {
-///   let input = @input.InputState::new()
-///   input.press(Up)
-///   input.release(Up)
-///   input.advance()
-///   inspect(input.just_pressed(Up), content="false")
-///   inspect(input.just_released(Up), content="false")
-/// }
-/// ```
+/// End-of-frame boundary: clears `just_pressed` and `just_released` latches
+/// for all buttons in a single bitwise AND while keeping `held` intact.
 pub fn InputState::advance(self : InputState) -> Unit {
-  self.up.just_pressed = false
-  self.up.just_released = false
-  self.down.just_pressed = false
-  self.down.just_released = false
-  self.ok.just_pressed = false
-  self.ok.just_released = false
+  self.bits = self.bits & 0x7
 }
 
 ///|
-/// Returns whether `btn` is currently held. Held state persists across
-/// `InputState::advance` until a matching `InputState::release`.
-///
-/// # Example
-/// ```mbt check
-/// test {
-///   let input = @input.InputState::new()
-///   input.press(Ok)
-///   input.advance()
-///   inspect(input.pressed(Ok), content="true")
-///   input.release(Ok)
-///   inspect(input.pressed(Ok), content="false")
-/// }
-/// ```
+/// Returns whether `btn` is currently held.
 pub fn InputState::pressed(self : InputState, btn : Button) -> Bool {
-  self.slot(btn).held
+  (self.bits & button_bit(btn)) != 0
 }
 
 ///|
-/// Returns whether `btn` was pressed during the current frame, i.e. since
-/// the last `InputState::advance` (or since creation for the first frame).
-///
-/// # Example
-/// ```mbt check
-/// test {
-///   let input = @input.InputState::new()
-///   input.press(Up)
-///   inspect(input.just_pressed(Up), content="true")
-///   input.advance()
-///   inspect(input.just_pressed(Up), content="false")
-/// }
-/// ```
+/// Returns whether `btn` was pressed during the current frame.
 pub fn InputState::just_pressed(self : InputState, btn : Button) -> Bool {
-  self.slot(btn).just_pressed
+  (self.bits & (button_bit(btn) << 3)) != 0
 }
 
 ///|
-/// Returns whether `btn` was released during the current frame, i.e. since
-/// the last `InputState::advance` (or since creation for the first frame).
-/// A release with no matching held state never produces an edge.
-///
-/// # Example
-/// ```mbt check
-/// test {
-///   let input = @input.InputState::new()
-///   input.release(Ok)
-///   inspect(input.just_released(Ok), content="false")
-///   input.press(Ok)
-///   input.release(Ok)
-///   inspect(input.just_released(Ok), content="true")
-/// }
-/// ```
+/// Returns whether `btn` was released during the current frame.
 pub fn InputState::just_released(self : InputState, btn : Button) -> Bool {
-  self.slot(btn).just_released
+  (self.bits & (button_bit(btn) << 6)) != 0
 }

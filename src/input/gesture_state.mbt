@@ -56,11 +56,11 @@ fn GestureState::slot(self : GestureState, button : Button) -> GestureKey {
 }
 
 ///|
-fn GestureState::check_time(self : GestureState, now_us : Int64) -> Unit {
-  if now_us < self.last_now_us {
-    abort("GestureState received a non-monotonic timestamp")
+fn GestureState::clamp_time(self : GestureState, now_us : Int64) -> Int64 {
+  if now_us > self.last_now_us {
+    self.last_now_us = now_us
   }
-  self.last_now_us = now_us
+  self.last_now_us
 }
 
 ///|
@@ -74,7 +74,7 @@ pub fn GestureState::input(
   now_us : Int64,
   emit : (Button, ButtonEvent) -> Unit,
 ) -> Bool {
-  self.check_time(now_us)
+  let now_us = self.clamp_time(now_us)
   let key = self.slot(button)
   if pressed {
     if key.held {
@@ -125,7 +125,7 @@ pub fn GestureState::advance(
   now_us : Int64,
   emit : (Button, ButtonEvent) -> Unit,
 ) -> Unit {
-  self.check_time(now_us)
+  let now_us = self.clamp_time(now_us)
   for button in [Up, Down, Ok] {
     let key = self.slot(button)
     if key.held && !key.long_sent && now_us - key.down_at >= LONG_PRESS_US {

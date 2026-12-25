@@ -24,6 +24,16 @@ extern "c" fn display_row(y : Int, row : FixedArray[Int]) -> Unit = "ai_passport
 extern "c" fn display_end() -> Unit = "ai_passport_display_end"
 
 ///|
+/// Presents an entire RGB565 frame in one borrowed zero-copy FFI call
+/// (supports 240x320 native 1x and 120x160 2x hardware-expanded frames).
+#borrow(pixels)
+extern "c" fn display_present_rgb565(
+  pixels : FixedArray[UInt16],
+  width : Int,
+  height : Int,
+) -> Unit = "ai_passport_display_present_rgb565"
+
+///|
 pub extern "c" fn device_backlight_level() -> Int = "ai_passport_display_backlight_level"
 
 ///|

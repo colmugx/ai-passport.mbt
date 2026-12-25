@@ -9,70 +9,70 @@ import {
 }
 
 // Values
-pub const ABI_HEAP_START : Int = 262144
+pub const ABI_HEAP_START : Int32 = 262144
 
-pub const BTN_DOWN : Int = 1
+pub const BTN_DOWN : Int32 = 1
 
-pub const BTN_OK : Int = 2
+pub const BTN_OK : Int32 = 2
 
-pub const BTN_UP : Int = 0
+pub const BTN_UP : Int32 = 0
 
-pub const CAPTURE_PTR : Int = 196608
+pub const CAPTURE_PTR : Int32 = 196608
 
-pub const CAPTURE_SAMPLES : Int = 1024
+pub const CAPTURE_SAMPLES : Int32 = 1024
 
-pub const FRAMEBUFFER_LEN : Int = 153600
+pub const FRAMEBUFFER_LEN : Int32 = 153600
 
-pub const FRAMEBUFFER_PTR : Int = 4096
+pub const FRAMEBUFFER_PTR : Int32 = 4096
 
-pub fn capture_dropped() -> Int
+pub fn capture_dropped() -> Int32
 
-pub fn capture_read(FixedArray[Int], Int) -> Int
+pub fn capture_read(FixedArray[Int32], Int32) -> Int32
 
-pub fn capture_start() -> Int
+pub fn capture_start() -> Int32
 
-pub fn capture_status() -> Int
+pub fn capture_status() -> Int32
 
 pub fn capture_stop() -> Unit
 
-pub fn device_backlight_level() -> Int
+pub fn device_backlight_level() -> Int32
 
-pub fn device_battery_percent() -> Int?
+pub fn device_battery_percent() -> Int32?
 
-pub fn device_button(Int) -> @input.Button?
+pub fn device_button(Int32) -> @input.Button?
 
 pub fn device_now_us() -> Int64
 
-pub fn device_power_request(Int) -> Int
+pub fn device_power_request(Int32) -> Int32
 
-pub fn device_set_backlight(Int) -> Unit
+pub fn device_set_backlight(Int32) -> Unit
 
-pub fn device_wake_reason() -> Int
+pub fn device_wake_reason() -> Int32
 
-pub fn sound_pause(Int) -> Unit
+pub fn sound_pause(Int32) -> Unit
 
-pub fn sound_play(Int, Int) -> Int
+pub fn sound_play(Int32, Int32) -> Int32
 
-pub fn sound_position_us(Int) -> Int64
+pub fn sound_position_us(Int32) -> Int64
 
-pub fn sound_resume(Int) -> Unit
+pub fn sound_resume(Int32) -> Unit
 
-pub fn sound_stop(Int) -> Unit
+pub fn sound_stop(Int32) -> Unit
 
-pub fn to_button(Int) -> @input.Button?
+pub fn to_button(Int32) -> @input.Button?
 
 // Errors
 
 // Types and methods
 pub struct DeviceAudioMirror {
-  mut applied_volume : Int
+  mut applied_volume : Int32
   mut applied_muted : Bool
 }
-pub fn DeviceAudioMirror::DeviceAudioMirror(initial_volume~ : Int, initial_muted~ : Bool) -> Self
-pub fn DeviceAudioMirror::sync(Self, Int, muted~ : Bool) -> Unit
+pub fn DeviceAudioMirror::DeviceAudioMirror(initial_volume~ : Int32, initial_muted~ : Bool) -> Self
+pub fn DeviceAudioMirror::sync(Self, Int32, muted~ : Bool) -> Unit
 
 pub struct DeviceDisplaySink {
-  row : FixedArray[Int]
+  // private fields
 }
 pub fn DeviceDisplaySink::new() -> Self
 pub fn DeviceDisplaySink::present(Self, frame~ : @graphics.FrameView) -> Unit
@@ -84,12 +84,12 @@ pub struct HostBridge {
 pub fn HostBridge::advance(Self, Int64) -> Unit
 pub fn HostBridge::consume(Self) -> Unit
 pub fn HostBridge::frame_dirty(Self) -> Bool
-pub fn HostBridge::millivolts(Self) -> Int?
-pub fn HostBridge::monotonic_ms(Self) -> Int
-pub fn HostBridge::new(store_u16~ : (Int, Int) -> Unit, battery_percent~ : () -> Int) -> Self
-pub fn HostBridge::percent(Self) -> Int?
+pub fn HostBridge::millivolts(Self) -> Int32?
+pub fn HostBridge::monotonic_ms(Self) -> Int32
+pub fn HostBridge::new(store_u16~ : (Int32, Int32) -> Unit, battery_percent~ : () -> Int32) -> Self
+pub fn HostBridge::percent(Self) -> Int32?
 pub fn HostBridge::present(Self, frame~ : @graphics.FrameView) -> Unit
-pub fn HostBridge::sleep_ms(Self, ms~ : Int) -> Unit
+pub fn HostBridge::sleep_ms(Self, ms~ : Int32) -> Unit
 pub impl @battery.BatterySource for HostBridge
 pub impl @driver.Clock for HostBridge
 pub impl @driver.DisplaySink for HostBridge

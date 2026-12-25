@@ -14,6 +14,12 @@ void ai_passport_display_row(int32_t y, int32_t *row) {
     abort();
 }
 void ai_passport_display_end(void) { abort(); }
+void ai_passport_display_present_rgb565(const uint16_t *pixels, int32_t w, int32_t h) {
+    (void)pixels;
+    (void)w;
+    (void)h;
+    abort();
+}
 int32_t ai_passport_display_backlight_level(void) { return 60; }
 void ai_passport_display_set_backlight(int32_t level) { (void)level; }
 
