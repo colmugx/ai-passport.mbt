@@ -16,11 +16,11 @@
 /// the impl visible outside the implementing package's main unit):
 ///
 /// ```mbt nocheck
-/// pub impl Clock for MyClock with fn monotonic_ms(self) -> Int {
+/// pub impl Clock for MyClock with fn monotonic_ms(self) -> Int32 {
 ///   ...
 /// }
 ///
-/// pub impl Clock for MyClock with fn sleep_ms(self, ms~ : Int) -> Unit {
+/// pub impl Clock for MyClock with fn sleep_ms(self, ms~ : Int32) -> Unit {
 ///   ...
 /// }
 /// ```
@@ -34,6 +34,6 @@
 /// }
 /// ```
 pub(open) trait Clock {
-  fn monotonic_ms(Self) -> Int
-  fn sleep_ms(Self, ms~ : Int) -> Unit
+  fn monotonic_ms(Self) -> Int32
+  fn sleep_ms(Self, ms~ : Int32) -> Unit
 }

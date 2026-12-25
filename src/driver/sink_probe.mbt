@@ -19,9 +19,9 @@
 /// }
 /// ```
 pub struct SinkProbe {
-  priv mut calls : Int
-  priv mut last_width : Int
-  priv mut last_height : Int
+  priv mut calls : Int32
+  priv mut last_width : Int32
+  priv mut last_height : Int32
 }
 
 ///|
@@ -33,21 +33,21 @@ pub fn SinkProbe::new() -> SinkProbe {
 
 ///|
 /// Number of `present` calls recorded so far.
-pub fn SinkProbe::calls(self : SinkProbe) -> Int {
+pub fn SinkProbe::calls(self : SinkProbe) -> Int32 {
   self.calls
 }
 
 ///|
 /// Width of the most recently presented frame, or `0` before the first
 /// call.
-pub fn SinkProbe::last_width(self : SinkProbe) -> Int {
+pub fn SinkProbe::last_width(self : SinkProbe) -> Int32 {
   self.last_width
 }
 
 ///|
 /// Height of the most recently presented frame, or `0` before the first
 /// call.
-pub fn SinkProbe::last_height(self : SinkProbe) -> Int {
+pub fn SinkProbe::last_height(self : SinkProbe) -> Int32 {
   self.last_height
 }
 

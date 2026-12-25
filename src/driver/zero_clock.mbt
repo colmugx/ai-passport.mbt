@@ -34,7 +34,7 @@ pub fn ZeroClock::new() -> ZeroClock {
 
 ///|
 /// Always returns `0`, regardless of how much (virtual) time passed.
-pub impl Clock for ZeroClock with fn monotonic_ms(self) -> Int {
+pub impl Clock for ZeroClock with fn monotonic_ms(self) -> Int32 {
   let _ = self
   0
 }
@@ -42,7 +42,7 @@ pub impl Clock for ZeroClock with fn monotonic_ms(self) -> Int {
 ///|
 /// No-op. Never blocks and never panics, for any `ms` value, including `0`
 /// and values far larger than any frame budget.
-pub impl Clock for ZeroClock with fn sleep_ms(self, ms~ : Int) -> Unit {
+pub impl Clock for ZeroClock with fn sleep_ms(self, ms~ : Int32) -> Unit {
   let _ = self
   let _ = ms
 }

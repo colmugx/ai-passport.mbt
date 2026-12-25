@@ -9,7 +9,7 @@
 ///   inspect(@core.LOGICAL_WIDTH, content="240")
 /// }
 /// ```
-pub const LOGICAL_WIDTH : Int = 240
+pub const LOGICAL_WIDTH : Int32 = 240
 
 ///|
 /// Default logical display height for the current Web and FoloToy Hosts.
@@ -22,4 +22,4 @@ pub const LOGICAL_WIDTH : Int = 240
 ///   inspect(@core.LOGICAL_HEIGHT, content="320")
 /// }
 /// ```
-pub const LOGICAL_HEIGHT : Int = 320
+pub const LOGICAL_HEIGHT : Int32 = 320

@@ -6,49 +6,53 @@ import {
 }
 
 // Values
-pub const LOGICAL_HEIGHT : Int = 320
+pub const LOGICAL_HEIGHT : Int32 = 320
 
-pub const LOGICAL_WIDTH : Int = 240
+pub const LOGICAL_WIDTH : Int32 = 240
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct Color {
-  r : Int
-  g : Int
-  b : Int
-} derive(Eq, @debug.Debug)
+  r : Int32
+  g : Int32
+  b : Int32
+}
 pub fn Color::equal(Self, Self) -> Bool
 pub fn Color::not_equal(Self, Self) -> Bool
-pub fn Color::rgb(r~ : Int, g~ : Int, b~ : Int) -> Self
+pub fn Color::rgb(r~ : Int32, g~ : Int32, b~ : Int32) -> Self
 pub fn Color::to_repr(Self) -> @debug.Repr
-pub fn Color::to_rgb565(Self) -> Int
+pub fn Color::to_rgb565(Self) -> Int32
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Point {
-  x : Int
-  y : Int
-} derive(Eq, @debug.Debug)
+  x : Int32
+  y : Int32
+}
 pub fn Point::equal(Self, Self) -> Bool
 pub fn Point::not_equal(Self, Self) -> Bool
 pub fn Point::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Rect {
-  x : Int
-  y : Int
-  w : Int
-  h : Int
-} derive(Eq, @debug.Debug)
-pub fn Rect::contains(Self, x~ : Int, y~ : Int) -> Bool
+  x : Int32
+  y : Int32
+  w : Int32
+  h : Int32
+}
+pub fn Rect::contains(Self, x~ : Int32, y~ : Int32) -> Bool
 pub fn Rect::equal(Self, Self) -> Bool
 pub fn Rect::intersection(Self, other~ : Self) -> Self?
 pub fn Rect::intersects(Self, other~ : Self) -> Bool
 pub fn Rect::not_equal(Self, Self) -> Bool
 pub fn Rect::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Size {
-  w : Int
-  h : Int
-} derive(Eq, @debug.Debug)
+  w : Int32
+  h : Int32
+}
 pub fn Size::equal(Self, Self) -> Bool
 pub fn Size::not_equal(Self, Self) -> Bool
 pub fn Size::to_repr(Self) -> @debug.Repr

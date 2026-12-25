@@ -7,10 +7,11 @@
 ///   debug_inspect(@core.Point::{ x: 12, y: 34, }, content="{ x: 12, y: 34 }")
 /// }
 /// ```
+#derive(Debug, Eq)
 pub(all) struct Point {
-  x : Int
-  y : Int
-} derive(Debug, Eq)
+  x : Int32
+  y : Int32
+}
 
 ///|
 /// Explicitly promotes the derived `Debug` method to a regular method.
@@ -29,10 +30,11 @@ pub extend Point with Eq::{not_equal, equal}
 ///   debug_inspect(@core.Size::{ w: 120, h: 160, }, content="{ w: 120, h: 160 }")
 /// }
 /// ```
+#derive(Debug, Eq)
 pub(all) struct Size {
-  w : Int
-  h : Int
-} derive(Debug, Eq)
+  w : Int32
+  h : Int32
+}
 
 ///|
 /// Explicitly promotes the derived `Debug` method to a regular method.

@@ -1,6 +1,6 @@
 ///|
 /// Test helper: build a `Rect` from its four fields.
-fn rect(x : Int, y : Int, w : Int, h : Int) -> @core.Rect {
+fn rect(x : Int32, y : Int32, w : Int32, h : Int32) -> @core.Rect {
   { x, y, w, h, }
 }
 
