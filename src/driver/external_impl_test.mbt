@@ -6,9 +6,10 @@
 ///|
 /// A `Clock` with a fixed reading, proving the contract is implementable
 /// outside this package.
+#derive(Debug)
 struct FixedClock {
-  value : Int
-} derive(Debug)
+  value : Int32
+}
 
 ///|
 impl Clock for FixedClock with fn monotonic_ms(self) {
@@ -24,9 +25,10 @@ impl Clock for FixedClock with fn sleep_ms(self, ms~) {
 ///|
 /// A `DisplaySink` that counts frames, proving the contract is implementable
 /// outside this package.
+#derive(Debug)
 struct CountingSink {
-  mut frames : Int
-} derive(Debug)
+  mut frames : Int32
+}
 
 ///|
 impl DisplaySink for CountingSink with fn present(self, frame~) {
@@ -40,21 +42,22 @@ impl DisplaySink for CountingSink with fn present(self, frame~) {
 /// through the trait seam — with no access to canvas internals. Trait
 /// methods cannot raise, so copy shortfalls are recorded as state instead
 /// of asserted inline.
+#derive(Debug)
 struct RowCaptureSink {
-  mut width : Int
-  mut height : Int
-  mut rows : Array[FixedArray[Int]]
+  mut width : Int32
+  mut height : Int32
+  mut rows : Array[FixedArray[Int32]]
   mut rows_complete : Bool
-} derive(Debug)
+}
 
 ///|
 impl DisplaySink for RowCaptureSink with fn present(self, frame~) {
   self.width = frame.width()
   self.height = frame.height()
   self.rows_complete = true
-  let rows : Array[FixedArray[Int]] = []
+  let rows : Array[FixedArray[Int32]] = []
   for y in 0..<frame.height() {
-    let row : FixedArray[Int] = FixedArray::make(frame.width(), -1)
+    let row : FixedArray[Int32] = FixedArray::make(frame.width(), -1)
     let copied = frame.copy_rgb565_row(y~, out=row)
     if copied != frame.width() {
       self.rows_complete = false
@@ -75,7 +78,7 @@ test "external types implement Clock and are consumed via &Clock" {
 }
 
 ///|
-fn read_after_delay(clock : &@driver.Clock, ms~ : Int) -> Int {
+fn read_after_delay(clock : &@driver.Clock, ms~ : Int32) -> Int32 {
   clock.sleep_ms(ms~)
   clock.monotonic_ms()
 }

@@ -4,11 +4,12 @@
 /// Each component is an integer in `0..=255`. Use [Color::rgb] to build a
 /// color with automatic clamping; direct construction is allowed but leaves
 /// staying in range to the caller.
+#derive(Debug, Eq)
 pub(all) struct Color {
-  r : Int
-  g : Int
-  b : Int
-} derive(Debug, Eq)
+  r : Int32
+  g : Int32
+  b : Int32
+}
 
 ///|
 /// Explicitly promotes the derived `Debug` method to a regular method.
@@ -20,7 +21,7 @@ pub extend Color with Eq::{not_equal, equal}
 
 ///|
 /// Clamps one color component into `0..=255`.
-fn clamp_component(v : Int) -> Int {
+fn clamp_component(v : Int32) -> Int32 {
   if v < 0 {
     0
   } else if v > 255 {
@@ -45,7 +46,7 @@ fn clamp_component(v : Int) -> Int {
 ///   )
 /// }
 /// ```
-pub fn Color::rgb(r~ : Int, g~ : Int, b~ : Int) -> Color {
+pub fn Color::rgb(r~ : Int32, g~ : Int32, b~ : Int32) -> Color {
   { r: clamp_component(r), g: clamp_component(g), b: clamp_component(b), }
 }
 
@@ -62,7 +63,7 @@ pub fn Color::rgb(r~ : Int, g~ : Int, b~ : Int) -> Color {
 ///   inspect(@core.Color::rgb(r=255, g=0, b=0).to_rgb565(), content="63488")
 /// }
 /// ```
-pub fn Color::to_rgb565(self : Color) -> Int {
+pub fn Color::to_rgb565(self : Color) -> Int32 {
   let r5 = self.r >> 3
   let g6 = self.g >> 2
   let b5 = self.b >> 3

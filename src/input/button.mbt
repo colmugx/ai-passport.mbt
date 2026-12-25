@@ -2,11 +2,12 @@
 /// Semantic buttons (AGENTS.md rule 5): `Up`, `Down` and `Ok` are the only
 /// button values applications see. Backends map their physical inputs onto
 /// these values; public app code never touches raw hardware signals.
+#derive(Debug, Eq)
 pub(all) enum Button {
   Up
   Down
   Ok
-} derive(Debug, Eq)
+}
 
 ///|
 /// Explicitly promotes the derived `Debug` method to a regular method.
@@ -21,12 +22,13 @@ pub extend Button with Eq::{not_equal, equal}
 /// `Click`, `DoubleClick` and `LongPress`. This package is data-only for
 /// events. `GestureState` recognizes these from Web press/release edges;
 /// physical Hosts may deliver equivalent recognized Host events directly.
+#derive(Debug, Eq)
 pub(all) enum ButtonEvent {
   Press
   Click
   DoubleClick
   LongPress
-} derive(Debug, Eq)
+}
 
 ///|
 /// Explicitly promotes the derived `Debug` method to a regular method.

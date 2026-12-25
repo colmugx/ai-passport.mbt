@@ -13,9 +13,9 @@ import {
 pub struct SinkProbe {
   // private fields
 }
-pub fn SinkProbe::calls(Self) -> Int
-pub fn SinkProbe::last_height(Self) -> Int
-pub fn SinkProbe::last_width(Self) -> Int
+pub fn SinkProbe::calls(Self) -> Int32
+pub fn SinkProbe::last_height(Self) -> Int32
+pub fn SinkProbe::last_width(Self) -> Int32
 pub fn SinkProbe::new() -> Self
 pub fn SinkProbe::present(Self, frame~ : @graphics.FrameView) -> Unit
 pub impl DisplaySink for SinkProbe
@@ -23,17 +23,17 @@ pub impl DisplaySink for SinkProbe
 pub struct ZeroClock {
   // private fields
 }
-pub fn ZeroClock::monotonic_ms(Self) -> Int
+pub fn ZeroClock::monotonic_ms(Self) -> Int32
 pub fn ZeroClock::new() -> Self
-pub fn ZeroClock::sleep_ms(Self, ms~ : Int) -> Unit
+pub fn ZeroClock::sleep_ms(Self, ms~ : Int32) -> Unit
 pub impl Clock for ZeroClock
 
 // Type aliases
 
 // Traits
 pub(open) trait Clock {
-  fn monotonic_ms(Self) -> Int
-  fn sleep_ms(Self, ms~ : Int) -> Unit
+  fn monotonic_ms(Self) -> Int32
+  fn sleep_ms(Self, ms~ : Int32) -> Unit
 }
 
 pub(open) trait DisplaySink {

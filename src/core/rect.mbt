@@ -5,12 +5,13 @@
 /// normalized, so negative sizes simply mean empty. A non-empty rectangle
 /// covers `[x, x + w) × [y, y + h)`: its left and top edges are inclusive,
 /// its right and bottom edges exclusive.
+#derive(Debug, Eq)
 pub(all) struct Rect {
-  x : Int
-  y : Int
-  w : Int
-  h : Int
-} derive(Debug, Eq)
+  x : Int32
+  y : Int32
+  w : Int32
+  h : Int32
+}
 
 ///|
 /// Explicitly promotes the derived `Debug` method to a regular method.
@@ -41,7 +42,7 @@ fn Rect::is_empty(self : Rect) -> Bool {
 ///   inspect(r.contains(x=10, y=5), content="false")
 /// }
 /// ```
-pub fn Rect::contains(self : Rect, x~ : Int, y~ : Int) -> Bool {
+pub fn Rect::contains(self : Rect, x~ : Int32, y~ : Int32) -> Bool {
   !self.is_empty() &&
   x.to_int64() >= self.x.to_int64() &&
   x.to_int64() < self.x.to_int64() + self.w.to_int64() &&

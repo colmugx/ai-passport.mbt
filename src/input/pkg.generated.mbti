@@ -13,21 +13,23 @@ pub const LONG_PRESS_US : Int64 = 1_500_000
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum Button {
   Up
   Down
   Ok
-} derive(Eq, @debug.Debug)
+}
 pub fn Button::equal(Self, Self) -> Bool
 pub fn Button::not_equal(Self, Self) -> Bool
 pub fn Button::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ButtonEvent {
   Press
   Click
   DoubleClick
   LongPress
-} derive(Eq, @debug.Debug)
+}
 pub fn ButtonEvent::equal(Self, Self) -> Bool
 pub fn ButtonEvent::not_equal(Self, Self) -> Bool
 pub fn ButtonEvent::to_repr(Self) -> @debug.Repr
@@ -39,9 +41,10 @@ pub fn GestureState::advance(Self, Int64, (Button, ButtonEvent) -> Unit) -> Unit
 pub fn GestureState::input(Self, Button, Bool, Int64, (Button, ButtonEvent) -> Unit) -> Bool
 pub fn GestureState::new() -> Self
 
+#derive(@debug.Debug)
 pub struct InputState {
   // private fields
-} derive(@debug.Debug)
+}
 pub fn InputState::advance(Self) -> Unit
 pub fn InputState::just_pressed(Self, Button) -> Bool
 pub fn InputState::just_released(Self, Button) -> Bool

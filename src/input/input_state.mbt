@@ -4,16 +4,17 @@
 /// - bits 0..2: `held` (Up=0, Down=1, Ok=2)
 /// - bits 3..5: `just_pressed`
 /// - bits 6..8: `just_released`
+#derive(Debug)
 pub struct InputState {
-  priv mut bits : Int
-} derive(Debug)
+  priv mut bits : Int32
+}
 
 ///|
 /// Explicitly promotes the derived `Debug` method to a regular method.
 pub extend InputState with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
-fn button_bit(btn : Button) -> Int {
+fn button_bit(btn : Button) -> Int32 {
   match btn {
     Up => 1
     Down => 2
@@ -24,7 +25,7 @@ fn button_bit(btn : Button) -> Int {
 ///|
 /// Creates a state where every button is released and no edge is latched.
 pub fn InputState::new() -> InputState {
-  { bits: 0 }
+  { bits: 0, }
 }
 
 ///|
