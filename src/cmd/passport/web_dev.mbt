@@ -9,7 +9,7 @@ const DEV_DEFAULT_PORT : String = "8000"
 
 ///|
 /// Parses a decimal TCP port in the 1..=65535 range.
-fn parse_port(text : String) -> Int? {
+fn parse_port(text : String) -> Int32? {
   if text == "" {
     return None
   }
