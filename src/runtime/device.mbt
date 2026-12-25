@@ -218,8 +218,7 @@ pub fn device_present() -> Unit {
   guard runtime.frame is Some(frame) else {
     abort("passport device runtime presented before drawing")
   }
-  let sink : &@driver.DisplaySink = runtime.sink
-  sink.present(frame~)
+  runtime.sink.present(frame~)
 }
 
 ///|
