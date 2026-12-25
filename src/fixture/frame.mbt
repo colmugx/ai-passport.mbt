@@ -4,6 +4,7 @@
 /// deterministic frame, present the canvas frame through the bridge display
 /// sink (marks the framebuffer
 /// dirty), and finally clear the input latches at the frame boundary.
+#export_name(passport_frame)
 pub fn passport_frame(now_us : Int64) -> Unit {
   state.bridge.advance(now_us)
   apply_input()

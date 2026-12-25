@@ -35,9 +35,9 @@ test "the clock stays monotonic across many frame advances" {
   // occasionally repeating or dipping).
   for i in 0..<100 {
     let candidate = if i % 3 == 0 && i > 0 {
-      Int64::from_int((i - 1) * 60)
+      ((i - 1) * 60).to_int64()
     } else {
-      Int64::from_int(i * 60)
+      (i * 60).to_int64()
     }
     bridge.advance(candidate * 1000L)
   }

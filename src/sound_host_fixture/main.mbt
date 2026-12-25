@@ -65,31 +65,37 @@ fn main {
 }
 
 ///|
+#export_name(passport_frame)
 pub fn passport_frame(now_us : Int64) -> Unit {
   state.frame(now_us)
 }
 
 ///|
+#export_name(passport_input)
 pub fn passport_input(button : Int32, pressed : Int32) -> Unit {
   state.input(button, pressed)
 }
 
 ///|
+#export_name(passport_fb_ptr)
 pub fn passport_fb_ptr() -> Int32 {
   @hostabi.FRAMEBUFFER_PTR
 }
 
 ///|
+#export_name(passport_fb_len)
 pub fn passport_fb_len() -> Int32 {
   @hostabi.FRAMEBUFFER_LEN
 }
 
 ///|
+#export_name(passport_frame_dirty)
 pub fn passport_frame_dirty() -> Int32 {
   state.frame_dirty()
 }
 
 ///|
+#export_name(passport_frame_consume)
 pub fn passport_frame_consume() -> Unit {
   state.frame_consume()
 }

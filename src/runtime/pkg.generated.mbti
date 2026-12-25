@@ -26,8 +26,6 @@ pub fn device_update() -> Unit
 // Errors
 
 // Types and methods
-type DeviceRuntime
-
 type WebRuntime
 pub fn WebRuntime::frame(Self, Int64) -> Unit
 pub fn WebRuntime::frame_consume(Self) -> Unit

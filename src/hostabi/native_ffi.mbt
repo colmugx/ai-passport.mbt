@@ -11,17 +11,17 @@
 
 ///|
 /// Begin one display frame transaction on the C display bridge.
-extern "c" fn display_begin() -> Unit = "ai_passport_display_begin"
+// extern "c" fn display_begin() -> Unit = "ai_passport_display_begin"
 
 ///|
 /// Hands one RGB565 row to the C display bridge. The bridge consumes the
 /// samples synchronously and stores nothing, so the row is borrowed.
-#borrow(row)
-extern "c" fn display_row(y : Int32, row : FixedArray[Int32]) -> Unit = "ai_passport_display_row"
+// #borrow(row)
+// extern "c" fn display_row(y : Int32, row : FixedArray[Int32]) -> Unit = "ai_passport_display_row"
 
 ///|
 /// End the display frame transaction started by `display_begin`.
-extern "c" fn display_end() -> Unit = "ai_passport_display_end"
+// extern "c" fn display_end() -> Unit = "ai_passport_display_end"
 
 ///|
 /// Presents an entire RGB565 frame in one borrowed zero-copy FFI call
